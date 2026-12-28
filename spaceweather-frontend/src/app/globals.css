@@ -53,7 +53,7 @@
 
 html {
   background: var(--bg);
-  scroll-padding-top: 8rem;
+  scroll-padding-top: 5.5rem; /* clears the floating navbar */
 }
 
 body {
@@ -76,7 +76,12 @@ body {
 :where(button, a, input, select, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 4px;
+}
+/* In the base layer so rounded controls (navbar pills) keep their own radius when focused. */
+@layer base {
+  :where(button, a, input, select, [tabindex]):focus-visible {
+    border-radius: 4px;
+  }
 }
 
 /* Native form controls in the dark theme */
@@ -94,6 +99,60 @@ input[type="range"] {
   scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
 }
 
+/* Shared card finish: soft corners and a hairline of light along the top edge. */
+@utility card {
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 16px 32px -28px rgb(0 0 0 / 0.9);
+}
+
+@utility text-sky-gradient {
+  background: linear-gradient(95deg, #8ab4ff, #d3e2ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Decorative sky behind the page intro. Neutral blues only: Kp colours stay reserved for data. */
+.night-sky {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 620px;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 75% at 78% -12%, rgb(138 180 255 / 0.17), transparent 70%),
+    radial-gradient(45% 60% at 12% -18%, rgb(92 124 214 / 0.16), transparent 70%);
+}
+.night-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 24px 38px, rgb(255 255 255 / 0.75), transparent),
+    radial-gradient(1px 1px at 142px 96px, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(1.4px 1.4px at 233px 171px, rgb(190 212 255 / 0.7), transparent),
+    radial-gradient(1px 1px at 68px 204px, rgb(255 255 255 / 0.4), transparent),
+    radial-gradient(1px 1px at 301px 62px, rgb(255 255 255 / 0.55), transparent),
+    radial-gradient(1.2px 1.2px at 187px 262px, rgb(255 255 255 / 0.4), transparent);
+  background-size: 340px 290px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
+}
+
+/* A tab fades up when it is shown; the mobile menu drops down. */
+@keyframes view-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.view-in {
+  animation: view-in 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+}
+.menu-in {
+  animation: menu-in 250ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 @keyframes live-pulse {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
@@ -103,5 +162,7 @@ input[type="range"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .live-dot { animation: none; }
+  .live-dot,
+  .view-in,
+  .menu-in { animation: none; }
 }

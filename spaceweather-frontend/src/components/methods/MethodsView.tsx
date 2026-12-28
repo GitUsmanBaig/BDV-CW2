@@ -7,12 +7,12 @@ import { AURORA_FLOOR, AURORA_FULL } from "@/lib/aurora";
 import { STUDY_MONTHS } from "@/lib/derive";
 import { fmtDateTime, fmtInt, fmtMonthKey } from "@/lib/format";
 import { useElementSize } from "@/lib/hooks";
-import type { Interval } from "@/lib/types";
+import type { Interval, QualityReport } from "@/lib/types";
 import { AXIS_TEXT } from "@/components/charts/common";
 import { useDashboard } from "@/components/state";
-import { DataTable, DataTag, KpLegend, Panel, TableToggle } from "@/components/ui";
+import { DataTable, DataTag, KpLegend, PageIntro, Panel, TableToggle } from "@/components/ui";
 
-const SOURCES: { name: string; match: string; measures: string; usedFor: string; kind: "observed" | "estimate" | "forecast"; url: string }[] = [
+export const SOURCES: { name: string; match: string; measures: string; usedFor: string; kind: "observed" | "estimate" | "forecast"; url: string }[] = [
   {
     name: "GFZ Potsdam Kp index",
     match: "GFZ Kp",
@@ -46,6 +46,11 @@ const SOURCES: { name: string; match: string; measures: string; usedFor: string;
     url: "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
   },
 ];
+
+/** The link recorded in the backend's quality report, or the built-in one until it loads. */
+export function sourceUrl(q: QualityReport | undefined, source: { match: string; url: string }) {
+  return q?.sources.find((s) => s.name === source.match)?.url || source.url;
+}
 
 const PIPELINE = [
   { title: "Clean in Power Query", text: "GFZ Kp and NASA OMNI files cleaned; NASA fill values (9999, 999.9) removed, not treated as measurements." },
@@ -145,15 +150,14 @@ export default function MethodsView() {
   const { data: aurora } = useAurora();
   const { fullIntervals } = useDashboard();
   const gaps = useMemo(() => fullIntervals.filter((iv) => iv.wind === null || iv.bz === null), [fullIntervals]);
-  const urlFor = (match: string, fallback: string) => q?.sources.find((s) => s.name === match)?.url || fallback;
   const pending = "—";
 
   return (
     <div className="space-y-4">
-      <p className="max-w-4xl text-[13.5px] leading-relaxed text-ink-2">
+      <PageIntro badge="Sources" context="GFZ Potsdam, NASA and NOAA" title="The data behind the dashboard," highlight="and how it was checked">
         Where every number comes from, how it was cleaned, and what it cannot tell you. Historical and live data are kept apart: live NOAA values are never added
         to the past-year study.
-      </p>
+      </PageIntro>
 
       <Panel title="Where the data comes from" bodyClassName="p-0">
         <div className="overflow-x-auto">
@@ -169,7 +173,7 @@ export default function MethodsView() {
             </thead>
             <tbody className="divide-y divide-line">
               {SOURCES.map((s) => {
-                const url = urlFor(s.match, s.url);
+                const url = sourceUrl(q, s);
                 return (
                   <tr key={s.name}>
                     <th scope="row" className="px-4 py-2.5 font-medium text-ink">

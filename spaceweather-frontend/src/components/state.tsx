@@ -54,6 +54,8 @@ interface DashboardState {
 
   storm: StormSelection;
   selectStorm: (run: StormRun, opts?: { autoplay?: boolean; reveal?: boolean }) => void;
+  /** Opens the Past 12 months tab at the storms panel. */
+  revealStorms: () => void;
 }
 
 const Ctx = createContext<DashboardState | null>(null);
@@ -96,17 +98,24 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     setBrushed(null); // a selection made on another window would be misleading
   }, []);
 
+  const revealStorms = useCallback(() => {
+    setTabState("history");
+    if (window.location.hash !== "#past-year") window.history.pushState(null, "", "#past-year");
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    // Wait for the tab to render before scrolling to the storms panel.
+    window.setTimeout(() => {
+      const storms = document.getElementById("storms");
+      if (storms) storms.scrollIntoView({ behavior, block: "start" });
+      else window.scrollTo({ top: 0 }); // still loading, or the backend is down: show that state
+    }, 60);
+  }, []);
+
   const selectStorm = useCallback(
     (run: StormRun, opts?: { autoplay?: boolean; reveal?: boolean }) => {
       setStorm((s) => ({ key: runKey(run), autoplay: !!opts?.autoplay, nonce: s.nonce + 1 }));
-      if (opts?.reveal) {
-        setTabState("history");
-        if (window.location.hash !== "#past-year") window.history.pushState(null, "", "#past-year");
-        // Wait for the tab to render before scrolling to the storms panel.
-        window.setTimeout(() => document.getElementById("storms")?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
-      }
+      if (opts?.reveal) revealStorms();
     },
-    [],
+    [revealStorms],
   );
 
   const { mutate: mutateFull } = fullQ;
@@ -136,6 +145,7 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     setSelectedDay,
     storm,
     selectStorm,
+    revealStorms,
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

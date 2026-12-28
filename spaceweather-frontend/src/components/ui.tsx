@@ -9,6 +9,22 @@ export function cx(...parts: (string | false | null | undefined)[]) {
 
 // ---------------------------------------------------------------- layout
 
+/** Opens each tab: what kind of data it holds, the question it answers, and a short explanation. */
+export function PageIntro({ badge, context, title, highlight, children }: { badge: string; context: string; title: string; highlight: string; children: ReactNode }) {
+  return (
+    <div className="pb-4">
+      <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] py-1 pl-1.5 pr-3.5 text-[12.5px] text-ink-2">
+        <span className="shrink-0 rounded-full bg-accent/[0.16] px-2 py-0.5 text-[11.5px] font-semibold text-accent">{badge}</span>
+        <span className="min-w-0 truncate">{context}</span>
+      </div>
+      <h1 className="mt-4 text-balance text-[clamp(1.75rem,3.6vw,2.75rem)] font-semibold leading-[1.1] tracking-[-0.035em] text-ink">
+        {title} <span className="text-sky-gradient">{highlight}</span>
+      </h1>
+      <p className="mt-3 max-w-3xl text-[14.5px] leading-relaxed text-ink-2">{children}</p>
+    </div>
+  );
+}
+
 /** The one card used for every chart and table: title, optional subtitle and actions, body, source footer. */
 export function Panel({
   title,
@@ -31,7 +47,7 @@ export function Panel({
 }) {
   const hid = useId();
   return (
-    <section id={id} aria-labelledby={title ? hid : undefined} className={cx("flex min-w-0 flex-col rounded-[10px] border border-line bg-surface", className)}>
+    <section id={id} aria-labelledby={title ? hid : undefined} className={cx("card flex min-w-0 flex-col border border-line bg-surface", className)}>
       {(title || actions) && (
         <header className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 px-4 pt-4">
           <div className="min-w-0">
@@ -42,7 +58,7 @@ export function Panel({
             )}
             {subtitle && <p className="mt-0.5 text-[12.5px] leading-snug text-ink-3">{subtitle}</p>}
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
         </header>
       )}
       <div className={cx("min-w-0 flex-1 p-4", bodyClassName)}>{children}</div>
@@ -54,7 +70,7 @@ export function Panel({
 /** A headline number. Label above, value, one line of plain-language context below. */
 export function Kpi({ label, value, sub, swatch }: { label: ReactNode; value: ReactNode; sub?: ReactNode; swatch?: string }) {
   return (
-    <div className="min-w-0 rounded-[10px] border border-line bg-surface px-4 py-3.5">
+    <div className="card min-w-0 border border-line bg-surface px-4 py-3.5">
       <div className="text-[12.5px] text-ink-3">{label}</div>
       <div className="mt-1 flex items-center gap-2 text-[26px] font-semibold leading-tight tracking-tight text-ink tabular">
         {swatch && <span className="h-3 w-3 shrink-0 rounded-[3px]" style={{ background: swatch }} aria-hidden />}
@@ -375,7 +391,7 @@ export function TooltipRow({ label, value, keyColor, keyShape = "line" }: { labe
 
 export function ErrorNotice({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="flex flex-wrap items-start gap-3 rounded-[10px] border border-line border-l-[3px] border-l-crit bg-surface p-4">
+    <div className="card flex flex-wrap items-start gap-3 border border-line border-l-[3px] border-l-crit bg-surface p-4">
       <div className="min-w-0 flex-1 text-[13px]">
         <div className="font-medium text-ink">{message}</div>
         <div className="mt-1 text-ink-2">

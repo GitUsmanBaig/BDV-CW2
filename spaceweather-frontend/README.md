@@ -27,6 +27,8 @@ Checks: `npx tsc --noEmit` (types), `npm run lint`, `npm run build`.
 
 Three tabs, each a dashboard grid: headline numbers on top, charts below, exact values in tooltips and data tables. The tab is in the URL (`#live`, `#past-year`, `#methods`), so links and the back button work.
 
+A floating navbar stays on screen: the three tabs, the live status with the current Kp, and an **Explore storms** button that jumps to the storms panel. It narrows once the page is scrolled, and below 768 px the tabs move into a menu.
+
 | Tab | Endpoints | What it shows |
 | --- | --- | --- |
 | Live now | `/api/live` (every 60 s), `/api/aurora` (every 2 min), `/api/history` | A plain-language intro to Kp. Four headline cards: Kp now, storm level, highest chance of aurora, and how today compares with the past year. A rotating globe showing **NOAA's OVATION aurora forecast**: brightness = chance of aurora, colour = current Kp level. The recent Kp line with a Kp scale bar showing where "now" sits. "What this means" for satellites, power grids and radio, paraphrased from the NOAA G-scale. Readings count as old after 600 s (backend `stale` / `cached_after_error`, client-side age, or backend unreachable). Missing data is shown as missing, never as calm. If the aurora map is unavailable, the globe falls back to an illustrative ring sized by Kp, labelled as an illustration. |
@@ -57,7 +59,7 @@ Deploy the backend and the frontend as two Vercel projects from the same reposit
 
 ```
 src/app/            layout, page (Suspense shell), global theme
-src/components/     Dashboard (tabs), Header, state (tab, filters, selections), ui (panels, cards, controls, tables)
+src/components/     Dashboard (tabs), Header (floating navbar), Footer, BrandMark, state (tab, filters, selections), ui (panels, cards, controls, tables)
   globe/            Globe (three.js: dotted Earth, atmosphere, OVATION aurora shell, fallback Kp ring), GlobeView
   live/             LiveView, useLiveData (live Kp + aurora map status)
   history/          PastYearView (filter bar, cards), YearCalendar, DayDetail, YearCharts

@@ -10,7 +10,7 @@ import { useElementSize } from "@/lib/hooks";
 import type { LiveRow } from "@/lib/types";
 import GlobeView from "@/components/globe/GlobeView";
 import { useDashboard } from "@/components/state";
-import { DataTable, DataTag, Kpi, KpLegend, KpScaleBar, Panel, Segmented, TableToggle, Tooltip, TooltipRow } from "@/components/ui";
+import { DataTable, DataTag, Kpi, KpLegend, KpScaleBar, PageIntro, Panel, Segmented, TableToggle, Tooltip, TooltipRow } from "@/components/ui";
 import { useAuroraMap, useLiveStatus } from "./useLiveData";
 
 // ---------------------------------------------------------------- recent Kp line
@@ -180,14 +180,14 @@ export default function LiveView() {
 
   return (
     <div className="space-y-4">
-      <p className="max-w-4xl text-[13.5px] leading-relaxed text-ink-2">
+      <PageIntro badge="Now" context="NOAA estimate, refreshed every minute" title="How disturbed is Earth’s magnetic field" highlight="right now?">
         The <span className="font-medium text-ink">Kp index</span> measures how disturbed Earth&apos;s magnetic field is, from 0 (calm) to 9 (extreme). From Kp 5 it
         counts as a geomagnetic storm: aurora can be seen further from the poles, and satellites and power grids can be affected.{" "}
         <button type="button" onClick={() => setTab("history")} className="text-accent underline-offset-2 hover:underline">
           See how often that happened in the past 12 months
         </button>
         .
-      </p>
+      </PageIntro>
 
       {notices.length > 0 && (
         <div className="rounded-md border border-line border-l-[3px] border-l-warn bg-surface px-3 py-2 text-[12.5px] text-ink" role="status">

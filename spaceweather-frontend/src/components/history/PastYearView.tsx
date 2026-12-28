@@ -6,7 +6,7 @@ import { STUDY_MONTHS, lastDayOfMonth } from "@/lib/derive";
 import { fmtDate, fmtInt, fmtMonthKey, fmtPct } from "@/lib/format";
 import { fmtKp, kpBand } from "@/lib/kp";
 import { useDashboard } from "@/components/state";
-import { Button, DataTag, ErrorNotice, Kpi, LoadingBlock, Panel, Select, buttonClass, cx } from "@/components/ui";
+import { Button, DataTag, ErrorNotice, Kpi, LoadingBlock, PageIntro, Panel, Select, buttonClass, cx } from "@/components/ui";
 import YearCalendar from "./YearCalendar";
 import DayDetail from "./DayDetail";
 import { KpDistributionChart, MonthlyStormChart } from "./YearCharts";
@@ -49,7 +49,7 @@ function FilterBar() {
   const dateInput = "h-8 rounded-md border border-line-strong bg-surface-2 px-2 text-[13px] text-ink tabular hover:border-[#4a5884]";
 
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-[10px] border border-line bg-surface px-4 py-3">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 card border border-line bg-surface px-4 py-3">
       <Select
         id="preset"
         label="Period"
@@ -121,10 +121,10 @@ export default function PastYearView() {
 
   return (
     <div className="space-y-4">
-      <p className="max-w-4xl text-[13.5px] leading-relaxed text-ink-2">
+      <PageIntro badge="Observed" context="1 November 2025 to 31 October 2026" title="A year of geomagnetic activity," highlight="three hours at a time">
         Final (definitive) Kp values from GFZ Potsdam for every three-hour period from 1 November 2025 to 31 October 2026, matched with NASA solar-wind
         measurements. Change the period below and every chart on this tab updates.
-      </p>
+      </PageIntro>
 
       <FilterBar />
 

@@ -44,6 +44,16 @@ export function useReducedMotion(): boolean {
   );
 }
 
+// ---- Page scroll position ----
+function subscribeScroll(cb: () => void) {
+  window.addEventListener("scroll", cb, { passive: true });
+  return () => window.removeEventListener("scroll", cb);
+}
+/** True once the page is scrolled further than `px`; re-renders only when that flips. */
+export function useScrolledPast(px: number): boolean {
+  return useSyncExternalStore(subscribeScroll, () => window.scrollY > px, () => false);
+}
+
 // ---- Element size via ResizeObserver ----
 export function useElementSize<T extends HTMLElement>(): [RefObject<T | null>, { width: number; height: number }] {
   const ref = useRef<T | null>(null);
