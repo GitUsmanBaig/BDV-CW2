@@ -93,7 +93,7 @@ export default function Header() {
           "mx-auto flex h-14 max-w-[1352px] items-center justify-between gap-3 rounded-full border pl-4 pr-2 backdrop-blur-xl backdrop-saturate-150",
           "transition-[max-width,box-shadow,background-color,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
           compact
-            ? "border-white/[0.14] bg-[#0d1222]/85 shadow-[0_18px_48px_-18px_rgb(0_0_0/0.85)] lg:max-w-[920px]"
+            ? "border-white/[0.14] bg-[#0d1222]/85 shadow-[0_18px_48px_-18px_rgb(0_0_0/0.85)] lg:max-w-[920px] xl:max-w-[1040px]"
             : "border-white/10 bg-surface/65 shadow-[0_10px_36px_-24px_rgb(138_180_255/0.45)]",
         )}
       >
@@ -104,7 +104,7 @@ export default function Header() {
           </span>
         </button>
 
-        <div role="tablist" aria-label="Dashboard views" className="hidden items-center md:flex">
+        <div role="tablist" aria-label="Dashboard views" className="hidden items-center lg:flex">
           {TABS.map((t, i) => {
             const active = t.id === tab;
             return (
@@ -135,7 +135,7 @@ export default function Header() {
 
         <div className="flex shrink-0 items-center gap-2">
           <LiveChip status={status} compact={compact} />
-          <button type="button" onClick={goStorms} className={cx(CTA, "px-5 text-[14px] hover:-translate-y-px max-lg:hidden")}>
+          <button type="button" onClick={goStorms} className={cx(CTA, "px-5 text-[14px] hover:-translate-y-px max-xl:hidden")}>
             Explore storms
             <ArrowIcon />
           </button>
@@ -146,7 +146,7 @@ export default function Header() {
             aria-expanded={open}
             aria-controls={open ? "nav-menu" : undefined}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink md:hidden"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink lg:hidden"
           >
             <span className="relative block h-3 w-4" aria-hidden>
               <span className={cx("absolute left-0 top-0 h-[1.5px] w-full bg-current transition-transform duration-300", open && "translate-y-[5px] rotate-45")} />
@@ -157,7 +157,7 @@ export default function Header() {
       </nav>
 
       {open && (
-        <div id="nav-menu" className="menu-in mt-2 rounded-3xl border border-white/10 bg-[#0d1222]/95 p-3 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl md:hidden">
+        <div id="nav-menu" className="menu-in mt-2 rounded-3xl border border-white/10 bg-[#0d1222]/95 p-3 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl lg:hidden">
           <ul>
             {TABS.map((t) => {
               const active = t.id === tab;

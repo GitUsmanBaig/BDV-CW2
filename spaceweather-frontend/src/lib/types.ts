@@ -176,6 +176,79 @@ export interface QualityReport {
   sources: { name: string; url: string }[];
 }
 
+export type ModelSplit = "test" | "validation";
+
+export interface StormScores {
+  alert_level: number;
+  hits: number;
+  misses: number;
+  false_alarms: number;
+  correct_quiet: number;
+  storm_starts: number;
+  storm_starts_caught: number;
+  critical_success_index: number | null;
+}
+
+/** 95% range for an RMSE difference; negative means the first model has the lower error. */
+export interface RmseDifference {
+  difference: number;
+  low: number;
+  high: number;
+}
+
+export interface ModelScore {
+  mae: number;
+  rmse: number;
+  complete_inputs: { mae: number; rmse: number };
+  storm_at_kp5: StormScores;
+  storm_alert?: StormScores; // absent for persistence
+  rmse_vs_persistence: RmseDifference | null; // null for persistence
+}
+
+export interface ModelPeriod {
+  first_target_utc: string;
+  last_target_utc: string;
+  predictions: number;
+  storm_intervals: number;
+  missing_wind_or_bz: number;
+}
+
+/** Saved output of the backend's train_model.py. */
+export interface ModelMetrics {
+  question: string;
+  selected_model: string;
+  alert_level: number;
+  storm_level: number;
+  models: Record<string, { label: string; trained_on: string }>;
+  stage1: { trained_on: { first_target_utc: string; last_target_utc: string; rows: number; storm_intervals: number } };
+  development: ModelPeriod;
+  validation: ModelPeriod & { scores: Record<string, ModelScore> };
+  test: ModelPeriod & { scores: Record<string, ModelScore> };
+  solar_wind_gain_validation: RmseDifference;
+  solar_wind_gain_test: RmseDifference;
+  trained_at_utc: string;
+  limitations: string[];
+}
+
+export interface BacktestRow {
+  time_utc: string; // start of the predicted interval
+  split: ModelSplit;
+  actual: number;
+  persistence: number;
+  predicted: number;
+  kp_history_only: number;
+  inputs_complete: boolean;
+}
+
+export interface BacktestResponse {
+  split: ModelSplit | "all";
+  model: string;
+  alert_level: number;
+  storm_level: number;
+  count: number;
+  rows: BacktestRow[];
+}
+
 /** A parsed three-hour interval used throughout the UI. */
 export interface Interval {
   t: number; // start, epoch ms (UTC)

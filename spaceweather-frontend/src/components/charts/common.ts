@@ -14,3 +14,5 @@ export function barPathDown(x: number, y: number, w: number, h: number, r = 4): 
 
 export const AXIS_TEXT = "fill-[var(--ink-3)] text-[10px] tabular";
 export const LABEL_TEXT = "fill-[var(--ink-2)] text-[10px]";
+/** A surface-coloured outline that keeps a label readable where data passes behind it. */
+export const HALO = { paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4, strokeLinejoin: "round" } as const;

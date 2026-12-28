@@ -29,6 +29,10 @@
   --wind: #338ced;
   --bz-north: #338ced;
   --bz-south: #eb6263;
+  /* Prediction evaluation: violet is not in the Kp scale; checked against both neutrals (CVD dE >= 18). */
+  --model: #9887ef;
+  --baseline: #5d6780;
+  --actual: #c9d1e4;
   --status-good: #0aac23;
   --status-warn: #fbb315;
   --status-crit: #dc3c3d;

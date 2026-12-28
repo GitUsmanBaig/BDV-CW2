@@ -1,0 +1,634 @@
+{
+  "question": "Can recent Kp, solar-wind speed and Bz predict the next three-hour Kp better than persistence?",
+  "selected_model": "two_stage_ridge",
+  "lowest_validation_rmse_model": "two_stage_blend",
+  "alert_level": 4.1,
+  "storm_level": 5.0,
+  "models": {
+    "persistence": {
+      "label": "Persistence (baseline)",
+      "trained_on": "nothing"
+    },
+    "ridge_kp": {
+      "label": "Ridge, recent Kp only",
+      "trained_on": "study year"
+    },
+    "ridge_kp_solar": {
+      "label": "Ridge, recent Kp + solar wind",
+      "trained_on": "study year"
+    },
+    "forest_kp": {
+      "label": "Random forest, recent Kp only",
+      "trained_on": "study year"
+    },
+    "forest_kp_solar": {
+      "label": "Random forest, recent Kp + solar wind",
+      "trained_on": "study year"
+    },
+    "long_kp": {
+      "label": "Stage 1 only: long Kp history",
+      "trained_on": "GFZ Kp 1995-2025"
+    },
+    "two_stage_ridge": {
+      "label": "Two-stage: long Kp history + solar-wind Ridge",
+      "trained_on": "GFZ Kp 1995-2025 + study year"
+    },
+    "two_stage_blend": {
+      "label": "Two-stage: Ridge and extra-trees average",
+      "trained_on": "GFZ Kp 1995-2025 + study year"
+    }
+  },
+  "stage1": {
+    "chosen": "gradient_boosting",
+    "validation_rmse": {
+      "persistence": 0.8896459744493955,
+      "ridge": 0.8314972590470788,
+      "gradient_boosting": 0.8260721434495928
+    },
+    "trained_on": {
+      "first_target_utc": "1995-02-24T00:00:00+00:00",
+      "last_target_utc": "2025-10-31T21:00:00+00:00",
+      "rows": 89664,
+      "storm_intervals": 2436
+    }
+  },
+  "development": {
+    "first_target_utc": "2025-11-01T00:00:00+00:00",
+    "last_target_utc": "2026-08-31T21:00:00+00:00",
+    "predictions": 2432,
+    "storm_intervals": 108,
+    "missing_wind_or_bz": 130
+  },
+  "validation": {
+    "first_target_utc": "2026-03-01T00:00:00+00:00",
+    "last_target_utc": "2026-08-31T21:00:00+00:00",
+    "predictions": 1472,
+    "storm_intervals": 53,
+    "missing_wind_or_bz": 113,
+    "blocks": [
+      [
+        "2026-03-01T00:00:00+00:00",
+        "2026-05-01T00:00:00+00:00"
+      ],
+      [
+        "2026-05-01T00:00:00+00:00",
+        "2026-07-01T00:00:00+00:00"
+      ],
+      [
+        "2026-07-01T00:00:00+00:00",
+        "2026-09-01T00:00:00+00:00"
+      ]
+    ],
+    "scores": {
+      "persistence": {
+        "mae": 0.6515040760869565,
+        "rmse": 0.8613491715793513,
+        "complete_inputs": {
+          "mae": 0.660299484915379,
+          "rmse": 0.8702032405775675
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 26,
+          "misses": 27,
+          "false_alarms": 27,
+          "correct_quiet": 1392,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.325
+        },
+        "rmse_vs_persistence": null,
+        "mean_block_rmse": 0.8592692967067581
+      },
+      "ridge_kp": {
+        "mae": 0.6422036026077454,
+        "rmse": 0.8177947440828612,
+        "complete_inputs": {
+          "mae": 0.6467280335332687,
+          "rmse": 0.8255295460640052
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 15,
+          "misses": 38,
+          "false_alarms": 6,
+          "correct_quiet": 1413,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2542372881355932
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.04355442749649008,
+          "low": -0.056039964590121755,
+          "high": -0.029783259686463878
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 30,
+          "misses": 23,
+          "false_alarms": 40,
+          "correct_quiet": 1379,
+          "storm_starts": 27,
+          "storm_starts_caught": 4,
+          "critical_success_index": 0.3225806451612903
+        },
+        "mean_block_rmse": 0.8160715948769307
+      },
+      "ridge_kp_solar": {
+        "mae": 0.6184415791318348,
+        "rmse": 0.7919623733641764,
+        "complete_inputs": {
+          "mae": 0.6114667997532545,
+          "rmse": 0.7890201676287414
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 15,
+          "misses": 38,
+          "false_alarms": 6,
+          "correct_quiet": 1413,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2542372881355932
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.0693867982151749,
+          "low": -0.09254194931809741,
+          "high": -0.04354819588341198
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 32,
+          "misses": 21,
+          "false_alarms": 34,
+          "correct_quiet": 1385,
+          "storm_starts": 27,
+          "storm_starts_caught": 7,
+          "critical_success_index": 0.367816091954023
+        },
+        "mean_block_rmse": 0.7901127606442744
+      },
+      "forest_kp": {
+        "mae": 0.6722113728851469,
+        "rmse": 0.8512452957871233,
+        "complete_inputs": {
+          "mae": 0.678505312961369,
+          "rmse": 0.8605420635608274
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 4,
+          "misses": 49,
+          "false_alarms": 2,
+          "correct_quiet": 1417,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.07272727272727272
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.010103875792228045,
+          "low": -0.0352839342299416,
+          "high": 0.019574215140447992
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 19,
+          "misses": 34,
+          "false_alarms": 28,
+          "correct_quiet": 1391,
+          "storm_starts": 27,
+          "storm_starts_caught": 2,
+          "critical_success_index": 0.2345679012345679
+        },
+        "mean_block_rmse": 0.848388966325425
+      },
+      "forest_kp_solar": {
+        "mae": 0.616647910207082,
+        "rmse": 0.7968528395047088,
+        "complete_inputs": {
+          "mae": 0.6171439785978836,
+          "rmse": 0.8018223401688035
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 10,
+          "misses": 43,
+          "false_alarms": 5,
+          "correct_quiet": 1414,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.1724137931034483
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.06449633207464256,
+          "low": -0.0902867193866764,
+          "high": -0.036141424277147824
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 26,
+          "misses": 27,
+          "false_alarms": 23,
+          "correct_quiet": 1396,
+          "storm_starts": 27,
+          "storm_starts_caught": 4,
+          "critical_success_index": 0.34210526315789475
+        },
+        "mean_block_rmse": 0.7949020352605611
+      },
+      "long_kp": {
+        "mae": 0.6142560870238183,
+        "rmse": 0.7968200854926385,
+        "complete_inputs": {
+          "mae": 0.6189275734016055,
+          "rmse": 0.8046605053095858
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 13,
+          "misses": 40,
+          "false_alarms": 6,
+          "correct_quiet": 1413,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.22033898305084745
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.06452908608671282,
+          "low": -0.07877846656466535,
+          "high": -0.04977003187927821
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 31,
+          "misses": 22,
+          "false_alarms": 34,
+          "correct_quiet": 1385,
+          "storm_starts": 27,
+          "storm_starts_caught": 5,
+          "critical_success_index": 0.3563218390804598
+        },
+        "mean_block_rmse": 0.7949008229331757
+      },
+      "two_stage_ridge": {
+        "mae": 0.6012245400489057,
+        "rmse": 0.7748901815138342,
+        "complete_inputs": {
+          "mae": 0.5981129796108555,
+          "rmse": 0.7758347308946896
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 16,
+          "misses": 37,
+          "false_alarms": 8,
+          "correct_quiet": 1411,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.26229508196721313
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.08645899006551716,
+          "low": -0.10792741222455915,
+          "high": -0.0639810290831991
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 35,
+          "misses": 18,
+          "false_alarms": 37,
+          "correct_quiet": 1382,
+          "storm_starts": 27,
+          "storm_starts_caught": 9,
+          "critical_success_index": 0.3888888888888889
+        },
+        "mean_block_rmse": 0.7728654696380995
+      },
+      "two_stage_blend": {
+        "mae": 0.5973283322054673,
+        "rmse": 0.7725140507190311,
+        "complete_inputs": {
+          "mae": 0.5977696586513528,
+          "rmse": 0.7763375065104983
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 14,
+          "misses": 39,
+          "false_alarms": 8,
+          "correct_quiet": 1411,
+          "storm_starts": 27,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.22950819672131148
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.0888351208603202,
+          "low": -0.1084729688623845,
+          "high": -0.06882759505706522
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 35,
+          "misses": 18,
+          "false_alarms": 39,
+          "correct_quiet": 1380,
+          "storm_starts": 27,
+          "storm_starts_caught": 9,
+          "critical_success_index": 0.3804347826086957
+        },
+        "mean_block_rmse": 0.7704337114992317
+      }
+    }
+  },
+  "solar_wind_gain_validation": {
+    "difference": -0.021929903978804344,
+    "low": -0.0340672383718034,
+    "high": -0.009444949212119911
+  },
+  "test": {
+    "first_target_utc": "2026-09-01T00:00:00+00:00",
+    "last_target_utc": "2026-10-31T21:00:00+00:00",
+    "predictions": 488,
+    "storm_intervals": 8,
+    "missing_wind_or_bz": 6,
+    "scores": {
+      "persistence": {
+        "mae": 0.6585,
+        "rmse": 0.8816791194488679,
+        "complete_inputs": {
+          "mae": 0.6597800829875519,
+          "rmse": 0.8832411596263453
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 6,
+          "correct_quiet": 474,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.14285714285714285
+        },
+        "rmse_vs_persistence": null
+      },
+      "ridge_kp": {
+        "mae": 0.6386486733357924,
+        "rmse": 0.8241866516727718,
+        "complete_inputs": {
+          "mae": 0.6370690806701912,
+          "rmse": 0.8239141271275497
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 1,
+          "correct_quiet": 479,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2222222222222222
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.05749246777609607,
+          "low": -0.07377883159227028,
+          "high": -0.0339850597200947
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 10,
+          "correct_quiet": 470,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.1111111111111111
+        }
+      },
+      "ridge_kp_solar": {
+        "mae": 0.6057384318074264,
+        "rmse": 0.7958777997897217,
+        "complete_inputs": {
+          "mae": 0.6046305384294354,
+          "rmse": 0.796014740902059
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 1,
+          "correct_quiet": 479,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2222222222222222
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.08580131965914617,
+          "low": -0.11689930087446793,
+          "high": -0.05071371273266286
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 3,
+          "misses": 5,
+          "false_alarms": 8,
+          "correct_quiet": 472,
+          "storm_starts": 6,
+          "storm_starts_caught": 1,
+          "critical_success_index": 0.1875
+        }
+      },
+      "forest_kp": {
+        "mae": 0.6629119327767663,
+        "rmse": 0.8500517607510677,
+        "complete_inputs": {
+          "mae": 0.6592468662581896,
+          "rmse": 0.847891965292109
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 1,
+          "misses": 7,
+          "false_alarms": 1,
+          "correct_quiet": 479,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.1111111111111111
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.0316273586978002,
+          "low": -0.064218752581365,
+          "high": 0.015197518083845861
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 5,
+          "correct_quiet": 475,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.15384615384615385
+        }
+      },
+      "forest_kp_solar": {
+        "mae": 0.6070764983921578,
+        "rmse": 0.8025948657895315,
+        "complete_inputs": {
+          "mae": 0.6045562211755183,
+          "rmse": 0.8016555722028652
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 1,
+          "misses": 7,
+          "false_alarms": 1,
+          "correct_quiet": 479,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.1111111111111111
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.07908425365933636,
+          "low": -0.11281969195955377,
+          "high": -0.029976260168116275
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 7,
+          "correct_quiet": 473,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.13333333333333333
+        }
+      },
+      "long_kp": {
+        "mae": 0.613453389660217,
+        "rmse": 0.805541879407812,
+        "complete_inputs": {
+          "mae": 0.6131383129730948,
+          "rmse": 0.8065814559953586
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 0,
+          "correct_quiet": 480,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.25
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.07613724004105593,
+          "low": -0.0999126307517838,
+          "high": -0.04568792613636681
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 3,
+          "misses": 5,
+          "false_alarms": 7,
+          "correct_quiet": 473,
+          "storm_starts": 6,
+          "storm_starts_caught": 1,
+          "critical_success_index": 0.2
+        }
+      },
+      "two_stage_ridge": {
+        "mae": 0.5918028654433433,
+        "rmse": 0.7828234691552645,
+        "complete_inputs": {
+          "mae": 0.5914929834253884,
+          "rmse": 0.783376641321278
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 2,
+          "correct_quiet": 478,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.09885565029360344,
+          "low": -0.13228437475433882,
+          "high": -0.06061880874175536
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 4,
+          "misses": 4,
+          "false_alarms": 8,
+          "correct_quiet": 472,
+          "storm_starts": 6,
+          "storm_starts_caught": 2,
+          "critical_success_index": 0.25
+        }
+      },
+      "two_stage_blend": {
+        "mae": 0.5841725421052355,
+        "rmse": 0.7780872253683222,
+        "complete_inputs": {
+          "mae": 0.5841460679613681,
+          "rmse": 0.7789451979374288
+        },
+        "storm_at_kp5": {
+          "alert_level": 5.0,
+          "hits": 2,
+          "misses": 6,
+          "false_alarms": 1,
+          "correct_quiet": 479,
+          "storm_starts": 6,
+          "storm_starts_caught": 0,
+          "critical_success_index": 0.2222222222222222
+        },
+        "rmse_vs_persistence": {
+          "difference": -0.1035918940805457,
+          "low": -0.13560715846437912,
+          "high": -0.06846752389831041
+        },
+        "storm_alert": {
+          "alert_level": 4.1,
+          "hits": 4,
+          "misses": 4,
+          "false_alarms": 8,
+          "correct_quiet": 472,
+          "storm_starts": 6,
+          "storm_starts_caught": 2,
+          "critical_success_index": 0.25
+        }
+      }
+    }
+  },
+  "solar_wind_gain_test": {
+    "difference": -0.022718410252547505,
+    "low": -0.04271826647738521,
+    "high": -0.004430282798007264
+  },
+  "trained_at_utc": "2026-12-28T12:20:42.557688+00:00",
+  "scikit_learn": "1.10.0",
+  "history_csv_sha256": "b89501f1fe72c581706e970a4f0512611ea9f1802e957a621ad35c420048bf4c",
+  "long_kp_sha256": "11e44b872974b3da8490acad0abe80d3f1d210a1ade6187bc2250367e6acdf3a",
+  "backtest_sha256": "9fa72641b9cab6c7298ecd42ca6814f0ab6f65b1c000bb4f1c71184d8626dd64",
+  "limitations": [
+    "Historical experiment, not a live forecast: it uses definitive Kp and processed NASA OMNI data.",
+    "The test months contain few storm-level intervals, so their storm scores are only indicative.",
+    "The validation months were used to choose the model and alert level, so those scores are slightly optimistic.",
+    "Solar wind that has not yet arrived cannot be known, which limits any model using only past measurements.",
+    "Kp is a nonlinear index in steps of one third; predictions are continuous values."
+  ],
+  "sources": [
+    {
+      "name": "GFZ Kp (CC BY 4.0)",
+      "url": "https://kp.gfz.de/en/data"
+    },
+    {
+      "name": "NASA SPDF OMNI2",
+      "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html"
+    }
+  ]
+}

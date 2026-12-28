@@ -16,6 +16,7 @@ import time
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 import httpx
 import numpy as np
@@ -135,6 +136,25 @@ def load_history():
     if hashlib.sha256(path.read_bytes()).hexdigest() != quality_report()["csv_sha256"]:
         raise ValueError("CSV and quality manifest do not match; prepare the workbook again.")
     return validate_history(pd.read_csv(path), exported=True)
+
+
+@lru_cache(maxsize=1)
+def load_model_results():
+    """Saved output of train_model.py --final. Refuse results made from a different dataset."""
+    metrics = json.loads((DATA / "model_metrics.json").read_text(encoding="utf-8"))
+    path = DATA / "model_backtest.csv"
+    if metrics["history_csv_sha256"] != quality_report()["csv_sha256"]:
+        raise ValueError("Model results were made from a different dataset; run train_model.py --final again.")
+    if metrics["backtest_sha256"] != hashlib.sha256(path.read_bytes()).hexdigest():
+        raise ValueError("Model metrics and backtest do not match; run train_model.py --final again.")
+    return metrics, pd.read_csv(path)
+
+
+def model_results():
+    try:
+        return load_model_results()
+    except (OSError, ValueError, KeyError) as exc:
+        raise HTTPException(status_code=503, detail="Model results are missing or out of date.") from exc
 
 
 def select_dates(frame, start, end):
@@ -480,6 +500,19 @@ def export(start: str = "2025-11-01", end: str = "2026-10-31"):
 def quality():
     load_history()
     return quality_report()
+
+
+@app.get("/api/model/metrics")
+def model_metrics():
+    return model_results()[0]
+
+
+@app.get("/api/model/backtest")
+def model_backtest(split: Literal["test", "validation", "all"] = "test"):
+    metrics, frame = model_results()
+    rows = frame if split == "all" else frame[frame.split == split]
+    return {"split": split, "model": metrics["selected_model"], "alert_level": metrics["alert_level"],
+            "storm_level": metrics["storm_level"], "count": len(rows), "rows": rows.to_dict("records")}
 
 
 @app.get("/api/live")

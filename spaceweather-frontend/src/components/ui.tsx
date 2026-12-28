@@ -186,11 +186,12 @@ export function Select<T extends string>({
 // ---------------------------------------------------------------- data labels
 
 /** Says what kind of data a panel shows. Plain text in the panel footer. */
-export function DataTag({ kind, short = false }: { kind: "observed" | "estimate" | "forecast" | "illustration"; short?: boolean }) {
+export function DataTag({ kind, short = false }: { kind: "observed" | "estimate" | "forecast" | "model" | "illustration"; short?: boolean }) {
   const map = {
     observed: { text: "Observed data · GFZ Potsdam (Kp), NASA OMNI (solar wind)", short: "Observed", color: "#a3aec7" },
     estimate: { text: "Live estimate · NOAA SWPC", short: "Live estimate", color: "var(--status-good)" },
     forecast: { text: "Model forecast · NOAA OVATION", short: "Model forecast", color: "var(--accent)" },
+    model: { text: "Model prediction, tested on past data · not a live forecast", short: "Model prediction", color: "var(--model)" },
     illustration: { text: "Illustration, not a forecast", short: "Illustration", color: "#7d88a3" },
   } as const;
   const m = map[kind];
@@ -313,12 +314,14 @@ export function TableToggle({ label, children }: { label: string; children: Reac
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className="inline-flex items-center gap-1.5 rounded text-[12.5px] text-ink-2 hover:text-ink"
+        className="inline-flex items-center gap-1.5 rounded text-left text-[12.5px] text-ink-2 hover:text-ink"
       >
-        <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden className={cx("transition-transform", open && "rotate-90")}>
+        <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden className={cx("shrink-0 transition-transform", open && "rotate-90")}>
           <path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        {open ? "Hide" : "Show"} data table <span className="text-ink-3">· {label}</span>
+        <span>
+          {open ? "Hide" : "Show"} data table <span className="text-ink-3">· {label}</span>
+        </span>
       </button>
       {open && (
         <div id={id} className="scroll-thin mt-2 max-h-72 overflow-auto rounded-md border border-line">

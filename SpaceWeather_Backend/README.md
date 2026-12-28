@@ -1,6 +1,6 @@
 # Space Weather Python Backend
 
-The complete backend is in **main.py**. The package includes your corrected workbook, a validated CSV, its quality manifest, tests and Vercel configuration. No frontend is needed to run and inspect the API.
+The web backend is in **main.py**; **train_model.py** trains the forecasting model offline. The package includes your corrected workbook, a validated CSV, its quality manifest, tests and Vercel configuration. No frontend is needed to run and inspect the API.
 
 ## Run on Windows
 
@@ -27,6 +27,8 @@ On macOS/Linux, use `python3.12 -m venv .venv`, then `.venv/bin/python` instead 
 | `/api/quality` | Counts, gaps, source links, cleaning rules and file checksums |
 | `/api/live` | NOAA estimated Kp, recent records, summary, histogram, cleaning counts, timestamps and freshness |
 | `/api/aurora` | NOAA OVATION aurora forecast: percent chance of visible aurora on a 1° grid (360 × 181), forecast and observation times, hemisphere summary, cleaning counts and freshness |
+| `/api/model/metrics` | Model comparison: MAE, RMSE, uncertainty ranges, storm hits, misses and false alarms, dates, sample counts and limitations |
+| `/api/model/backtest?split=test` | Actual, persistence and predicted Kp for each interval; `split` is `test` (default), `validation` or `all` |
 
 All timestamps are UTC. Historical data cover 1 November 2025–31 October 2026: 2,920 intervals, no failed NASA timestamp matches, 132 missing wind means, and 125 missing Bz means. These gaps are retained because a mean requires all three valid hourly measurements. Every GFZ value in this snapshot has status `def`.
 
@@ -80,7 +82,34 @@ The preparation fails on DST shifts, duplicates, incomplete timestamp coverage, 
 .venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-The 17 tests cover the real dataset, date filtering, CSV export, UTC boundaries, failed joins, malformed live data, duplicates, outages, staleness, CORS, and the aurora grid's cleaning, rejection rules, outage fallback and compression. Synthetic records are confined to tests and never used as research observations.
+The 30 tests cover the forecasting model (input timing, leakage, split dates, storm scores, saved results), the real dataset, date filtering, CSV export, UTC boundaries, failed joins, malformed live data, duplicates, outages, staleness, CORS, and the aurora grid's cleaning, rejection rules, outage fallback and compression. Synthetic records are confined to tests and never used as research observations.
+
+## Forecasting model
+
+**Question:** can recent Kp, solar-wind speed and Bz predict the next three-hour Kp more accurately than persistence (assuming Kp stays the same)?
+
+```powershell
+.venv\Scripts\python -m pip install -r requirements-train.txt
+.venv\Scripts\python train_model.py            # validation only
+.venv\Scripts\python train_model.py --final    # also runs the final test and saves results
+```
+
+- **Timing:** the row labelled 06:00 is complete at 09:00 and predicts the row labelled 09:00.
+- **Stage 1** learns how Kp behaves from GFZ definitive Kp, 1995 to October 2025 (89,664 examples, 2,436 storm-level). It is gradient boosting, chosen over Ridge on November 2022 - October 2025. All of this precedes the study year.
+- **Stage 2** is a Ridge regression that corrects stage 1 using the study year's wind speed, Bz, wind speed x southward Bz, recent changes and missing-data flags. Gaps are filled with training-data medians.
+- **Validation:** three two-month blocks, March-August 2026, each predicted from earlier data only. July-August alone was unsuitable because it holds most of the missing solar-wind data.
+- **Selection rule:** lowest mean RMSE over the blocks; if a simpler model is statistically tied, use the simpler one. The storm alert level (predicted Kp >= 4.1) maximises hits / (hits + misses + false alarms) on the same blocks.
+- **Final test:** September-October 2026, not used to choose the model, settings or alert level.
+
+| Final test, 488 predictions | MAE | RMSE |
+| --- | --- | --- |
+| Persistence | 0.658 | 0.882 |
+| Stage 1 only (Kp history) | 0.613 | 0.806 |
+| **Two-stage (selected)** | **0.592** | **0.783** |
+
+RMSE is 0.099 lower than persistence (95% range 0.061 to 0.132). Adding solar wind lowers it by 0.023 (0.004 to 0.043). The test has only 8 storm-level intervals, so its storm scores are indicative only: 4 hits and 8 false alarms at the 4.1 alert level, against 2 and 6 for persistence.
+
+Results are saved in `data/model_metrics.json` and `data/model_backtest.csv`. The server only reads these files, so scikit-learn is not deployed. If `historical.csv` changes, the model routes return 503 until you run `--final` again. This is a historical experiment, not a live forecast. GFZ Kp is licensed CC BY 4.0.
 
 ## Deploy on Vercel when ready
 

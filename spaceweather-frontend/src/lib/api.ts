@@ -1,7 +1,7 @@
 "use client";
 
 import useSWR from "swr";
-import type { AuroraResponse, DateRange, HistoryResponse, LiveResponse, QualityReport } from "./types";
+import type { AuroraResponse, BacktestResponse, DateRange, HistoryResponse, LiveResponse, ModelMetrics, ModelSplit, QualityReport } from "./types";
 
 // Same-origin by default (proxied by next.config.ts rewrites). Set
 // NEXT_PUBLIC_API_BASE only if the browser should call the backend directly.
@@ -68,6 +68,18 @@ export function useAurora() {
     revalidateOnFocus: true,
     dedupingInterval: 30_000,
     keepPreviousData: true,
+  });
+}
+
+/** Model results only change when the model is retrained, so they load once, when first needed. */
+export function useModelMetrics(enabled: boolean) {
+  return useSWR<ModelMetrics, ApiError>(enabled ? "/api/model/metrics" : null, fetchJson, { revalidateOnFocus: false, revalidateIfStale: false });
+}
+
+export function useBacktest(split: ModelSplit, enabled: boolean) {
+  return useSWR<BacktestResponse, ApiError>(enabled ? `/api/model/backtest?split=${split}` : null, fetchJson, {
+    revalidateOnFocus: false,
+    revalidateIfStale: false,
   });
 }
 

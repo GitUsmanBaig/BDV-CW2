@@ -5,11 +5,12 @@ import { STUDY, useHistory, type ApiError } from "@/lib/api";
 import { dailyAggregates, parseRows, runKey, type DayAggregate } from "@/lib/derive";
 import type { DateRange, HistoryResponse, Interval, StormRun } from "@/lib/types";
 
-export type TabId = "live" | "history" | "methods";
+export type TabId = "live" | "history" | "model" | "methods";
 
 export const TABS: { id: TabId; label: string; hash: string }[] = [
   { id: "live", label: "Live now", hash: "#live" },
   { id: "history", label: "Past 12 months", hash: "#past-year" },
+  { id: "model", label: "Prediction evaluation", hash: "#prediction" },
   { id: "methods", label: "Data & methods", hash: "#methods" },
 ];
 
