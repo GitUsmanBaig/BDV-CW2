@@ -186,11 +186,14 @@ export function Select<T extends string>({
 // ---------------------------------------------------------------- data labels
 
 /** Says what kind of data a panel shows. Plain text in the panel footer. */
-export function DataTag({ kind, short = false }: { kind: "observed" | "estimate" | "forecast" | "model" | "illustration"; short?: boolean }) {
+export function DataTag({ kind, short = false }: { kind: "observed" | "live" | "estimate" | "forecast" | "outlook" | "noaa" | "model" | "illustration"; short?: boolean }) {
   const map = {
     observed: { text: "Observed data · GFZ Potsdam (Kp), NASA OMNI (solar wind)", short: "Observed", color: "#a3aec7" },
+    live: { text: "Live measurements · NOAA SWPC", short: "Live measurement", color: "var(--status-good)" },
     estimate: { text: "Live estimate · NOAA SWPC", short: "Live estimate", color: "var(--status-good)" },
     forecast: { text: "Model forecast · NOAA OVATION", short: "Model forecast", color: "var(--accent)" },
+    outlook: { text: "Experimental live prediction by our model · not an official warning", short: "Live prediction", color: "var(--model)" },
+    noaa: { text: "Official forecast · NOAA SWPC", short: "Official forecast", color: "var(--actual)" },
     model: { text: "Model prediction, tested on past data · not a live forecast", short: "Model prediction", color: "var(--model)" },
     illustration: { text: "Illustration, not a forecast", short: "Illustration", color: "#7d88a3" },
   } as const;

@@ -1,0 +1,1702 @@
+{
+ "monthly": {
+  "first_month": "1995-01",
+  "last_month": "2026-10",
+  "months": [
+   {
+    "expected": 2.8,
+    "low": 0,
+    "high": 7,
+    "years_with_a_storm": 22,
+    "history": [
+     {
+      "year": 1995,
+      "days": 6
+     },
+     {
+      "year": 1996,
+      "days": 2
+     },
+     {
+      "year": 1997,
+      "days": 1
+     },
+     {
+      "year": 1998,
+      "days": 1
+     },
+     {
+      "year": 1999,
+      "days": 3
+     },
+     {
+      "year": 2000,
+      "days": 5
+     },
+     {
+      "year": 2001,
+      "days": 1
+     },
+     {
+      "year": 2002,
+      "days": 2
+     },
+     {
+      "year": 2003,
+      "days": 5
+     },
+     {
+      "year": 2004,
+      "days": 9
+     },
+     {
+      "year": 2005,
+      "days": 10
+     },
+     {
+      "year": 2006,
+      "days": 1
+     },
+     {
+      "year": 2007,
+      "days": 2
+     },
+     {
+      "year": 2008,
+      "days": 0
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 1
+     },
+     {
+      "year": 2012,
+      "days": 1
+     },
+     {
+      "year": 2013,
+      "days": 0
+     },
+     {
+      "year": 2014,
+      "days": 0
+     },
+     {
+      "year": 2015,
+      "days": 3
+     },
+     {
+      "year": 2016,
+      "days": 2
+     },
+     {
+      "year": 2017,
+      "days": 0
+     },
+     {
+      "year": 2018,
+      "days": 0
+     },
+     {
+      "year": 2019,
+      "days": 2
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 0
+     },
+     {
+      "year": 2022,
+      "days": 4
+     },
+     {
+      "year": 2023,
+      "days": 1
+     },
+     {
+      "year": 2024,
+      "days": 0
+     },
+     {
+      "year": 2025,
+      "days": 2
+     },
+     {
+      "year": 2026,
+      "days": 10
+     }
+    ]
+   },
+   {
+    "expected": 3.0,
+    "low": 0,
+    "high": 6,
+    "years_with_a_storm": 23,
+    "history": [
+     {
+      "year": 1995,
+      "days": 8
+     },
+     {
+      "year": 1996,
+      "days": 2
+     },
+     {
+      "year": 1997,
+      "days": 4
+     },
+     {
+      "year": 1998,
+      "days": 3
+     },
+     {
+      "year": 1999,
+      "days": 4
+     },
+     {
+      "year": 2000,
+      "days": 4
+     },
+     {
+      "year": 2001,
+      "days": 0
+     },
+     {
+      "year": 2002,
+      "days": 2
+     },
+     {
+      "year": 2003,
+      "days": 5
+     },
+     {
+      "year": 2004,
+      "days": 3
+     },
+     {
+      "year": 2005,
+      "days": 3
+     },
+     {
+      "year": 2006,
+      "days": 0
+     },
+     {
+      "year": 2007,
+      "days": 1
+     },
+     {
+      "year": 2008,
+      "days": 1
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 4
+     },
+     {
+      "year": 2012,
+      "days": 4
+     },
+     {
+      "year": 2013,
+      "days": 0
+     },
+     {
+      "year": 2014,
+      "days": 4
+     },
+     {
+      "year": 2015,
+      "days": 5
+     },
+     {
+      "year": 2016,
+      "days": 4
+     },
+     {
+      "year": 2017,
+      "days": 1
+     },
+     {
+      "year": 2018,
+      "days": 1
+     },
+     {
+      "year": 2019,
+      "days": 0
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 0
+     },
+     {
+      "year": 2022,
+      "days": 3
+     },
+     {
+      "year": 2023,
+      "days": 5
+     },
+     {
+      "year": 2024,
+      "days": 0
+     },
+     {
+      "year": 2025,
+      "days": 4
+     },
+     {
+      "year": 2026,
+      "days": 4
+     }
+    ]
+   },
+   {
+    "expected": 4.8,
+    "low": 0,
+    "high": 10,
+    "years_with_a_storm": 26,
+    "history": [
+     {
+      "year": 1995,
+      "days": 8
+     },
+     {
+      "year": 1996,
+      "days": 5
+     },
+     {
+      "year": 1997,
+      "days": 1
+     },
+     {
+      "year": 1998,
+      "days": 4
+     },
+     {
+      "year": 1999,
+      "days": 5
+     },
+     {
+      "year": 2000,
+      "days": 0
+     },
+     {
+      "year": 2001,
+      "days": 7
+     },
+     {
+      "year": 2002,
+      "days": 3
+     },
+     {
+      "year": 2003,
+      "days": 12
+     },
+     {
+      "year": 2004,
+      "days": 6
+     },
+     {
+      "year": 2005,
+      "days": 4
+     },
+     {
+      "year": 2006,
+      "days": 2
+     },
+     {
+      "year": 2007,
+      "days": 1
+     },
+     {
+      "year": 2008,
+      "days": 4
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 2
+     },
+     {
+      "year": 2012,
+      "days": 8
+     },
+     {
+      "year": 2013,
+      "days": 5
+     },
+     {
+      "year": 2014,
+      "days": 0
+     },
+     {
+      "year": 2015,
+      "days": 6
+     },
+     {
+      "year": 2016,
+      "days": 5
+     },
+     {
+      "year": 2017,
+      "days": 6
+     },
+     {
+      "year": 2018,
+      "days": 1
+     },
+     {
+      "year": 2019,
+      "days": 0
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 5
+     },
+     {
+      "year": 2022,
+      "days": 3
+     },
+     {
+      "year": 2023,
+      "days": 4
+     },
+     {
+      "year": 2024,
+      "days": 4
+     },
+     {
+      "year": 2025,
+      "days": 8
+     },
+     {
+      "year": 2026,
+      "days": 8
+     }
+    ]
+   },
+   {
+    "expected": 4.4,
+    "low": 1,
+    "high": 7,
+    "years_with_a_storm": 29,
+    "history": [
+     {
+      "year": 1995,
+      "days": 6
+     },
+     {
+      "year": 1996,
+      "days": 5
+     },
+     {
+      "year": 1997,
+      "days": 5
+     },
+     {
+      "year": 1998,
+      "days": 4
+     },
+     {
+      "year": 1999,
+      "days": 2
+     },
+     {
+      "year": 2000,
+      "days": 4
+     },
+     {
+      "year": 2001,
+      "days": 10
+     },
+     {
+      "year": 2002,
+      "days": 5
+     },
+     {
+      "year": 2003,
+      "days": 8
+     },
+     {
+      "year": 2004,
+      "days": 4
+     },
+     {
+      "year": 2005,
+      "days": 5
+     },
+     {
+      "year": 2006,
+      "days": 4
+     },
+     {
+      "year": 2007,
+      "days": 4
+     },
+     {
+      "year": 2008,
+      "days": 2
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 4
+     },
+     {
+      "year": 2011,
+      "days": 4
+     },
+     {
+      "year": 2012,
+      "days": 4
+     },
+     {
+      "year": 2013,
+      "days": 1
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 4
+     },
+     {
+      "year": 2016,
+      "days": 4
+     },
+     {
+      "year": 2017,
+      "days": 4
+     },
+     {
+      "year": 2018,
+      "days": 1
+     },
+     {
+      "year": 2019,
+      "days": 0
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 2
+     },
+     {
+      "year": 2022,
+      "days": 4
+     },
+     {
+      "year": 2023,
+      "days": 2
+     },
+     {
+      "year": 2024,
+      "days": 3
+     },
+     {
+      "year": 2025,
+      "days": 6
+     },
+     {
+      "year": 2026,
+      "days": 5
+     }
+    ]
+   },
+   {
+    "expected": 4.2,
+    "low": 0,
+    "high": 7,
+    "years_with_a_storm": 26,
+    "history": [
+     {
+      "year": 1995,
+      "days": 11
+     },
+     {
+      "year": 1996,
+      "days": 0
+     },
+     {
+      "year": 1997,
+      "days": 4
+     },
+     {
+      "year": 1998,
+      "days": 6
+     },
+     {
+      "year": 1999,
+      "days": 2
+     },
+     {
+      "year": 2000,
+      "days": 5
+     },
+     {
+      "year": 2001,
+      "days": 4
+     },
+     {
+      "year": 2002,
+      "days": 4
+     },
+     {
+      "year": 2003,
+      "days": 16
+     },
+     {
+      "year": 2004,
+      "days": 0
+     },
+     {
+      "year": 2005,
+      "days": 6
+     },
+     {
+      "year": 2006,
+      "days": 2
+     },
+     {
+      "year": 2007,
+      "days": 3
+     },
+     {
+      "year": 2008,
+      "days": 0
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 4
+     },
+     {
+      "year": 2011,
+      "days": 2
+     },
+     {
+      "year": 2012,
+      "days": 0
+     },
+     {
+      "year": 2013,
+      "days": 4
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 4
+     },
+     {
+      "year": 2016,
+      "days": 3
+     },
+     {
+      "year": 2017,
+      "days": 2
+     },
+     {
+      "year": 2018,
+      "days": 2
+     },
+     {
+      "year": 2019,
+      "days": 2
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 2
+     },
+     {
+      "year": 2022,
+      "days": 2
+     },
+     {
+      "year": 2023,
+      "days": 5
+     },
+     {
+      "year": 2024,
+      "days": 8
+     },
+     {
+      "year": 2025,
+      "days": 4
+     },
+     {
+      "year": 2026,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "expected": 3.0,
+    "low": 0,
+    "high": 7,
+    "years_with_a_storm": 25,
+    "history": [
+     {
+      "year": 1995,
+      "days": 3
+     },
+     {
+      "year": 1996,
+      "days": 0
+     },
+     {
+      "year": 1997,
+      "days": 1
+     },
+     {
+      "year": 1998,
+      "days": 1
+     },
+     {
+      "year": 1999,
+      "days": 2
+     },
+     {
+      "year": 2000,
+      "days": 7
+     },
+     {
+      "year": 2001,
+      "days": 4
+     },
+     {
+      "year": 2002,
+      "days": 0
+     },
+     {
+      "year": 2003,
+      "days": 11
+     },
+     {
+      "year": 2004,
+      "days": 0
+     },
+     {
+      "year": 2005,
+      "days": 5
+     },
+     {
+      "year": 2006,
+      "days": 1
+     },
+     {
+      "year": 2007,
+      "days": 0
+     },
+     {
+      "year": 2008,
+      "days": 1
+     },
+     {
+      "year": 2009,
+      "days": 1
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 2
+     },
+     {
+      "year": 2012,
+      "days": 6
+     },
+     {
+      "year": 2013,
+      "days": 4
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 4
+     },
+     {
+      "year": 2016,
+      "days": 3
+     },
+     {
+      "year": 2017,
+      "days": 2
+     },
+     {
+      "year": 2018,
+      "days": 1
+     },
+     {
+      "year": 2019,
+      "days": 1
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 1
+     },
+     {
+      "year": 2022,
+      "days": 0
+     },
+     {
+      "year": 2023,
+      "days": 3
+     },
+     {
+      "year": 2024,
+      "days": 2
+     },
+     {
+      "year": 2025,
+      "days": 9
+     },
+     {
+      "year": 2026,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "expected": 3.3,
+    "low": 0,
+    "high": 9,
+    "years_with_a_storm": 23,
+    "history": [
+     {
+      "year": 1995,
+      "days": 3
+     },
+     {
+      "year": 1996,
+      "days": 0
+     },
+     {
+      "year": 1997,
+      "days": 0
+     },
+     {
+      "year": 1998,
+      "days": 6
+     },
+     {
+      "year": 1999,
+      "days": 3
+     },
+     {
+      "year": 2000,
+      "days": 10
+     },
+     {
+      "year": 2001,
+      "days": 2
+     },
+     {
+      "year": 2002,
+      "days": 1
+     },
+     {
+      "year": 2003,
+      "days": 11
+     },
+     {
+      "year": 2004,
+      "days": 8
+     },
+     {
+      "year": 2005,
+      "days": 10
+     },
+     {
+      "year": 2006,
+      "days": 2
+     },
+     {
+      "year": 2007,
+      "days": 2
+     },
+     {
+      "year": 2008,
+      "days": 0
+     },
+     {
+      "year": 2009,
+      "days": 1
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 1
+     },
+     {
+      "year": 2012,
+      "days": 4
+     },
+     {
+      "year": 2013,
+      "days": 2
+     },
+     {
+      "year": 2014,
+      "days": 0
+     },
+     {
+      "year": 2015,
+      "days": 4
+     },
+     {
+      "year": 2016,
+      "days": 2
+     },
+     {
+      "year": 2017,
+      "days": 3
+     },
+     {
+      "year": 2018,
+      "days": 0
+     },
+     {
+      "year": 2019,
+      "days": 1
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 0
+     },
+     {
+      "year": 2022,
+      "days": 4
+     },
+     {
+      "year": 2023,
+      "days": 0
+     },
+     {
+      "year": 2024,
+      "days": 2
+     },
+     {
+      "year": 2025,
+      "days": 2
+     },
+     {
+      "year": 2026,
+      "days": 2
+     }
+    ]
+   },
+   {
+    "expected": 4.0,
+    "low": 1,
+    "high": 9,
+    "years_with_a_storm": 31,
+    "history": [
+     {
+      "year": 1995,
+      "days": 2
+     },
+     {
+      "year": 1996,
+      "days": 2
+     },
+     {
+      "year": 1997,
+      "days": 1
+     },
+     {
+      "year": 1998,
+      "days": 7
+     },
+     {
+      "year": 1999,
+      "days": 8
+     },
+     {
+      "year": 2000,
+      "days": 7
+     },
+     {
+      "year": 2001,
+      "days": 3
+     },
+     {
+      "year": 2002,
+      "days": 7
+     },
+     {
+      "year": 2003,
+      "days": 12
+     },
+     {
+      "year": 2004,
+      "days": 2
+     },
+     {
+      "year": 2005,
+      "days": 3
+     },
+     {
+      "year": 2006,
+      "days": 4
+     },
+     {
+      "year": 2007,
+      "days": 2
+     },
+     {
+      "year": 2008,
+      "days": 1
+     },
+     {
+      "year": 2009,
+      "days": 1
+     },
+     {
+      "year": 2010,
+      "days": 2
+     },
+     {
+      "year": 2011,
+      "days": 2
+     },
+     {
+      "year": 2012,
+      "days": 1
+     },
+     {
+      "year": 2013,
+      "days": 2
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 6
+     },
+     {
+      "year": 2016,
+      "days": 4
+     },
+     {
+      "year": 2017,
+      "days": 2
+     },
+     {
+      "year": 2018,
+      "days": 2
+     },
+     {
+      "year": 2019,
+      "days": 2
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 1
+     },
+     {
+      "year": 2022,
+      "days": 5
+     },
+     {
+      "year": 2023,
+      "days": 1
+     },
+     {
+      "year": 2024,
+      "days": 6
+     },
+     {
+      "year": 2025,
+      "days": 2
+     },
+     {
+      "year": 2026,
+      "days": 3
+     }
+    ]
+   },
+   {
+    "expected": 5.1,
+    "low": 1,
+    "high": 10,
+    "years_with_a_storm": 29,
+    "history": [
+     {
+      "year": 1995,
+      "days": 7
+     },
+     {
+      "year": 1996,
+      "days": 9
+     },
+     {
+      "year": 1997,
+      "days": 4
+     },
+     {
+      "year": 1998,
+      "days": 3
+     },
+     {
+      "year": 1999,
+      "days": 9
+     },
+     {
+      "year": 2000,
+      "days": 8
+     },
+     {
+      "year": 2001,
+      "days": 5
+     },
+     {
+      "year": 2002,
+      "days": 5
+     },
+     {
+      "year": 2003,
+      "days": 6
+     },
+     {
+      "year": 2004,
+      "days": 2
+     },
+     {
+      "year": 2005,
+      "days": 7
+     },
+     {
+      "year": 2006,
+      "days": 3
+     },
+     {
+      "year": 2007,
+      "days": 3
+     },
+     {
+      "year": 2008,
+      "days": 1
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 6
+     },
+     {
+      "year": 2012,
+      "days": 2
+     },
+     {
+      "year": 2013,
+      "days": 0
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 5
+     },
+     {
+      "year": 2016,
+      "days": 7
+     },
+     {
+      "year": 2017,
+      "days": 9
+     },
+     {
+      "year": 2018,
+      "days": 2
+     },
+     {
+      "year": 2019,
+      "days": 3
+     },
+     {
+      "year": 2020,
+      "days": 3
+     },
+     {
+      "year": 2021,
+      "days": 1
+     },
+     {
+      "year": 2022,
+      "days": 4
+     },
+     {
+      "year": 2023,
+      "days": 8
+     },
+     {
+      "year": 2024,
+      "days": 3
+     },
+     {
+      "year": 2025,
+      "days": 7
+     },
+     {
+      "year": 2026,
+      "days": 1
+     }
+    ]
+   },
+   {
+    "expected": 4.8,
+    "low": 1,
+    "high": 11,
+    "years_with_a_storm": 29,
+    "history": [
+     {
+      "year": 1995,
+      "days": 7
+     },
+     {
+      "year": 1996,
+      "days": 5
+     },
+     {
+      "year": 1997,
+      "days": 5
+     },
+     {
+      "year": 1998,
+      "days": 5
+     },
+     {
+      "year": 1999,
+      "days": 9
+     },
+     {
+      "year": 2000,
+      "days": 8
+     },
+     {
+      "year": 2001,
+      "days": 9
+     },
+     {
+      "year": 2002,
+      "days": 12
+     },
+     {
+      "year": 2003,
+      "days": 12
+     },
+     {
+      "year": 2004,
+      "days": 1
+     },
+     {
+      "year": 2005,
+      "days": 1
+     },
+     {
+      "year": 2006,
+      "days": 2
+     },
+     {
+      "year": 2007,
+      "days": 0
+     },
+     {
+      "year": 2008,
+      "days": 1
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 1
+     },
+     {
+      "year": 2011,
+      "days": 2
+     },
+     {
+      "year": 2012,
+      "days": 4
+     },
+     {
+      "year": 2013,
+      "days": 3
+     },
+     {
+      "year": 2014,
+      "days": 2
+     },
+     {
+      "year": 2015,
+      "days": 4
+     },
+     {
+      "year": 2016,
+      "days": 7
+     },
+     {
+      "year": 2017,
+      "days": 4
+     },
+     {
+      "year": 2018,
+      "days": 1
+     },
+     {
+      "year": 2019,
+      "days": 1
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 1
+     },
+     {
+      "year": 2022,
+      "days": 2
+     },
+     {
+      "year": 2023,
+      "days": 2
+     },
+     {
+      "year": 2024,
+      "days": 5
+     },
+     {
+      "year": 2025,
+      "days": 7
+     },
+     {
+      "year": 2026,
+      "days": 4
+     }
+    ]
+   },
+   {
+    "expected": 3.7,
+    "low": 0,
+    "high": 7,
+    "years_with_a_storm": 23,
+    "history": [
+     {
+      "year": 1995,
+      "days": 1
+     },
+     {
+      "year": 1996,
+      "days": 2
+     },
+     {
+      "year": 1997,
+      "days": 4
+     },
+     {
+      "year": 1998,
+      "days": 5
+     },
+     {
+      "year": 1999,
+      "days": 3
+     },
+     {
+      "year": 2000,
+      "days": 8
+     },
+     {
+      "year": 2001,
+      "days": 5
+     },
+     {
+      "year": 2002,
+      "days": 7
+     },
+     {
+      "year": 2003,
+      "days": 16
+     },
+     {
+      "year": 2004,
+      "days": 5
+     },
+     {
+      "year": 2005,
+      "days": 0
+     },
+     {
+      "year": 2006,
+      "days": 2
+     },
+     {
+      "year": 2007,
+      "days": 1
+     },
+     {
+      "year": 2008,
+      "days": 0
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 0
+     },
+     {
+      "year": 2012,
+      "days": 1
+     },
+     {
+      "year": 2013,
+      "days": 1
+     },
+     {
+      "year": 2014,
+      "days": 0
+     },
+     {
+      "year": 2015,
+      "days": 6
+     },
+     {
+      "year": 2016,
+      "days": 1
+     },
+     {
+      "year": 2017,
+      "days": 3
+     },
+     {
+      "year": 2018,
+      "days": 2
+     },
+     {
+      "year": 2019,
+      "days": 0
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 3
+     },
+     {
+      "year": 2022,
+      "days": 4
+     },
+     {
+      "year": 2023,
+      "days": 6
+     },
+     {
+      "year": 2024,
+      "days": 2
+     },
+     {
+      "year": 2025,
+      "days": 6
+     }
+    ]
+   },
+   {
+    "expected": 1.8,
+    "low": 0,
+    "high": 6,
+    "years_with_a_storm": 20,
+    "history": [
+     {
+      "year": 1995,
+      "days": 3
+     },
+     {
+      "year": 1996,
+      "days": 2
+     },
+     {
+      "year": 1997,
+      "days": 0
+     },
+     {
+      "year": 1998,
+      "days": 2
+     },
+     {
+      "year": 1999,
+      "days": 3
+     },
+     {
+      "year": 2000,
+      "days": 1
+     },
+     {
+      "year": 2001,
+      "days": 0
+     },
+     {
+      "year": 2002,
+      "days": 2
+     },
+     {
+      "year": 2003,
+      "days": 6
+     },
+     {
+      "year": 2004,
+      "days": 1
+     },
+     {
+      "year": 2005,
+      "days": 1
+     },
+     {
+      "year": 2006,
+      "days": 5
+     },
+     {
+      "year": 2007,
+      "days": 0
+     },
+     {
+      "year": 2008,
+      "days": 0
+     },
+     {
+      "year": 2009,
+      "days": 0
+     },
+     {
+      "year": 2010,
+      "days": 0
+     },
+     {
+      "year": 2011,
+      "days": 0
+     },
+     {
+      "year": 2012,
+      "days": 0
+     },
+     {
+      "year": 2013,
+      "days": 1
+     },
+     {
+      "year": 2014,
+      "days": 1
+     },
+     {
+      "year": 2015,
+      "days": 5
+     },
+     {
+      "year": 2016,
+      "days": 1
+     },
+     {
+      "year": 2017,
+      "days": 1
+     },
+     {
+      "year": 2018,
+      "days": 0
+     },
+     {
+      "year": 2019,
+      "days": 0
+     },
+     {
+      "year": 2020,
+      "days": 0
+     },
+     {
+      "year": 2021,
+      "days": 1
+     },
+     {
+      "year": 2022,
+      "days": 1
+     },
+     {
+      "year": 2023,
+      "days": 4
+     },
+     {
+      "year": 2024,
+      "days": 1
+     },
+     {
+      "year": 2025,
+      "days": 5
+     }
+    ]
+   }
+  ],
+  "check": {
+   "estimates": 504,
+   "first_month": "2005-03",
+   "mean_error_days": 1.8846967736480176,
+   "mean_error_days_usual": 2.271468428380926,
+   "inside_range": 0.8333333333333334
+  }
+ },
+ "skill": {
+  "trained_on": "1995-2018",
+  "tested_on": "2019-2025",
+  "alert_level": 4.1,
+  "leads": [
+   {
+    "label": "3 hours",
+    "hours": 3,
+    "better_than_average_pct": 39.19188741348489,
+    "storm_periods": 412,
+    "storm_periods_flagged": 234
+   },
+   {
+    "label": "12 hours",
+    "hours": 12,
+    "better_than_average_pct": 16.604516318971974,
+    "storm_periods": 412,
+    "storm_periods_flagged": 37
+   },
+   {
+    "label": "1 day",
+    "hours": 24,
+    "better_than_average_pct": 9.213336331987577,
+    "storm_periods": 412,
+    "storm_periods_flagged": 6
+   },
+   {
+    "label": "3 days",
+    "hours": 72,
+    "better_than_average_pct": 5.584045445647878,
+    "storm_periods": 412,
+    "storm_periods_flagged": 0
+   },
+   {
+    "label": "1 week",
+    "hours": 168,
+    "better_than_average_pct": 5.281351064532281,
+    "storm_periods": 411,
+    "storm_periods_flagged": 0
+   },
+   {
+    "label": "27 days",
+    "hours": 648,
+    "better_than_average_pct": 6.018554324224212,
+    "storm_periods": 411,
+    "storm_periods_flagged": 0
+   },
+   {
+    "label": "2 months",
+    "hours": 1440,
+    "better_than_average_pct": 1.9331279130919476,
+    "storm_periods": 410,
+    "storm_periods_flagged": 0
+   },
+   {
+    "label": "6 months",
+    "hours": 4320,
+    "better_than_average_pct": 1.808525424678653,
+    "storm_periods": 405,
+    "storm_periods_flagged": 0
+   }
+  ]
+ }
+}

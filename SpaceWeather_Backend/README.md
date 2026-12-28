@@ -1,6 +1,6 @@
 # Space Weather Python Backend
 
-The web backend is in **main.py**; **train_model.py** trains the forecasting model offline. The package includes your corrected workbook, a validated CSV, its quality manifest, tests and Vercel configuration. No frontend is needed to run and inspect the API.
+The web backend is in **main.py**, with the live outlook in **outlook.py**; **train_model.py** trains the forecasting model offline. The package includes your corrected workbook, a validated CSV, its quality manifest, tests and Vercel configuration. No frontend is needed to run and inspect the API.
 
 ## Run on Windows
 
@@ -29,6 +29,7 @@ On macOS/Linux, use `python3.12 -m venv .venv`, then `.venv/bin/python` instead 
 | `/api/aurora` | NOAA OVATION aurora forecast: percent chance of visible aurora on a 1° grid (360 × 181), forecast and observation times, hemisphere summary, cleaning counts and freshness |
 | `/api/model/metrics` | Model comparison: MAE, RMSE, uncertainty ranges, storm hits, misses and false alarms, dates, sample counts and limitations |
 | `/api/model/backtest?split=test` | Actual, persistence and predicted Kp for each interval; `split` is `test` (default), `validation` or `all` |
+| `/api/outlook` | Live outlook: our model's prediction for the current three-hour period, recent Kp, NOAA's 3-day and 27-day forecasts, and expected storm days for the next 12 months |
 
 All timestamps are UTC. Historical data cover 1 November 2025–31 October 2026: 2,920 intervals, no failed NASA timestamp matches, 132 missing wind means, and 125 missing Bz means. These gaps are retained because a mean requires all three valid hourly measurements. Every GFZ value in this snapshot has status `def`.
 
@@ -82,7 +83,7 @@ The preparation fails on DST shifts, duplicates, incomplete timestamp coverage, 
 .venv\Scripts\python -m unittest discover -s tests -v
 ```
 
-The 30 tests cover the forecasting model (input timing, leakage, split dates, storm scores, saved results), the real dataset, date filtering, CSV export, UTC boundaries, failed joins, malformed live data, duplicates, outages, staleness, CORS, and the aurora grid's cleaning, rejection rules, outage fallback and compression. Synthetic records are confined to tests and never used as research observations.
+The 48 tests cover the forecasting model (input timing, leakage, split dates, storm scores, saved results), the live outlook (exported model, unfinished periods, solar-wind timing, late data, outages), the real dataset, date filtering, CSV export, UTC boundaries, failed joins, malformed live data, duplicates, outages, staleness, CORS, and the aurora grid's cleaning, rejection rules, outage fallback and compression. Synthetic records are confined to tests and never used as research observations.
 
 ## Forecasting model
 
@@ -109,14 +110,28 @@ The 30 tests cover the forecasting model (input timing, leakage, split dates, st
 
 RMSE is 0.099 lower than persistence (95% range 0.061 to 0.132). Adding solar wind lowers it by 0.023 (0.004 to 0.043). The test has only 8 storm-level intervals, so its storm scores are indicative only: 4 hits and 8 false alarms at the 4.1 alert level, against 2 and 6 for persistence.
 
-Results are saved in `data/model_metrics.json` and `data/model_backtest.csv`. The server only reads these files, so scikit-learn is not deployed. If `historical.csv` changes, the model routes return 503 until you run `--final` again. This is a historical experiment, not a live forecast. GFZ Kp is licensed CC BY 4.0.
+Results are saved in `data/model_metrics.json` and `data/model_backtest.csv`. The server only reads these files, so scikit-learn is not deployed. If `historical.csv` changes, the model routes return 503 until you run `--final` again. These scores come from past data; the live outlook below uses the same model. GFZ Kp is licensed CC BY 4.0.
+
+## Live outlook
+
+`/api/outlook` needs no database. On request it fetches five public feeds together, caches them for about five minutes per process, and calculates everything from them.
+
+- **Our prediction** uses the model from the final test, unchanged. `train_model.py --export` (also run by `--final`) writes it to `data/live_model.npz` as plain numbers, and `outlook.py` evaluates it with numpy. Training and the live route build their inputs with the same function, `model_inputs()`.
+- **It covers the three-hour period in progress**, because the model predicts the period after the last completed one. GFZ also lists the unfinished period, and its files are not updated continuously. A value counts only if GFZ's last update came after the period ended. Until then, `state` is `stale` and the previous prediction is shown.
+- **Solar wind** comes from NOAA's one-minute feed (last 24 hours). NOAA's active spacecraft is used first; the others fill its gaps. Each minute is shifted by the travel time to Earth (1.5 million km / speed), because NASA's hourly data is also shifted before averaging. An hour needs 20 valid minutes, and a three-hour mean needs all three hours. Missing means are flagged and filled with training medians, as in training.
+- **Likely range and storm risk** come from what really happened after the 100 most similar predictions of March-October 2026.
+- **Recalculated predictions** for the last day are worked out from today's data. They were not stored at the time.
+- **Monthly storm days** (`data/outlook_reference.json`): each month's average count of days reaching Kp 5 since 1995, multiplied by a factor halfway between 1 and (last 12 months / long-run average). Estimating each period only from earlier data, 3 to 14 months ahead, the error averaged 1.9 days, against 2.3 for the plain monthly average; 83% of months fell inside the range. These are counts, never dates.
+- **States:** each part has its own `state` (`current`, `stale`, `cached_after_error`, `unavailable`) and `error`, so one failing feed does not hide the others.
+
+Rolling means carry tiny rounding noise that can tip a tree split, so live inputs are rounded to 9 decimals. On the final test this gives RMSE 0.784 instead of 0.783. Live accuracy may be lower than in the test: the feeds are preliminary and less thoroughly checked than NASA's processed data.
 
 ## Deploy on Vercel when ready
 
-1. Push this folder to a Git repository, including `main.py`, `requirements.txt`, `.python-version`, `vercel.json`, and `data/`. Keep `.venv`, local `inputs`, and secrets out of Git.
+1. Push this folder to a Git repository, including `main.py`, `outlook.py`, `requirements.txt`, `.python-version`, `vercel.json`, and `data/`. Keep `.venv`, local `inputs`, and secrets out of Git.
 2. Import the repository in Vercel. Select this backend directory as **Root Directory** if it is inside a larger repository. Use the **FastAPI** framework preset; the supplied configuration declares it.
 3. Set `ALLOWED_ORIGINS` to the eventual frontend origin if browsers will call Python directly.
-4. Deploy and check `/api/health`, `/docs`, `/api/history` and `/api/live`. Ensure deployment access settings allow the intended frontend to reach it.
+4. Deploy and check `/api/health`, `/docs`, `/api/history`, `/api/live` and `/api/outlook`. Ensure deployment access settings allow the intended frontend to reach it.
 5. Use the deployed HTTPS backend URL in your frontend. The included CSV travels with the backend; Vercel cannot read a file path on your laptop.
 
 Deployment has not been performed. Official deployment documentation: https://vercel.com/docs/frameworks/backend/fastapi

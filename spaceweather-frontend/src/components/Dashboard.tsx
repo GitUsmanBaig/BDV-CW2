@@ -8,11 +8,12 @@ import Header from "@/components/Header";
 import LiveView from "@/components/live/LiveView";
 import PastYearView from "@/components/history/PastYearView";
 import ModelView from "@/components/model/ModelView";
+import OutlookView from "@/components/outlook/OutlookView";
 import MethodsView from "@/components/methods/MethodsView";
 
 function Shell() {
   const { tab } = useDashboard();
-  const views = { live: <LiveView />, history: <PastYearView />, model: <ModelView />, methods: <MethodsView /> };
+  const views = { live: <LiveView />, outlook: <OutlookView />, history: <PastYearView />, model: <ModelView />, methods: <MethodsView /> };
   return (
     <div className="relative isolate">
       <div className="night-sky" aria-hidden />

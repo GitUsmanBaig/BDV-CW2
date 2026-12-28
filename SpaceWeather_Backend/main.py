@@ -26,6 +26,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import Response
 
+from outlook import OutlookService
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 START = "2025-11-01T00:00:00Z"
@@ -461,6 +463,7 @@ app.add_middleware(CORSMiddleware,
     allow_methods=["GET"], allow_headers=["Accept", "Content-Type"], expose_headers=["Content-Disposition"])
 live_service = LiveService()
 aurora_service = AuroraService()
+outlook_service = OutlookService()
 
 
 @app.middleware("http")
@@ -523,6 +526,11 @@ async def live():
 @app.get("/api/aurora")
 async def aurora():
     return await aurora_service.get()
+
+
+@app.get("/api/outlook")
+async def outlook():
+    return await outlook_service.get()
 
 
 if __name__ == "__main__":

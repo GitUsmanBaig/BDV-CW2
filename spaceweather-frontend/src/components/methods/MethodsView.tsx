@@ -12,12 +12,12 @@ import { AXIS_TEXT } from "@/components/charts/common";
 import { useDashboard } from "@/components/state";
 import { DataTable, DataTag, KpLegend, PageIntro, Panel, TableToggle } from "@/components/ui";
 
-export const SOURCES: { name: string; match: string; measures: string; usedFor: string; kind: "observed" | "estimate" | "forecast"; url: string }[] = [
+export const SOURCES: { name: string; match: string; measures: string; usedFor: string; kind: "observed" | "live" | "estimate" | "forecast" | "noaa"; url: string }[] = [
   {
     name: "GFZ Potsdam Kp index",
     match: "GFZ Kp",
-    measures: "Three-hour planetary Kp, definitive values only",
-    usedFor: "Every chart on Past 12 months; training and testing the prediction model",
+    measures: "Three-hour planetary Kp; definitive values, except on Live outlook",
+    usedFor: "Every chart on Past 12 months; training and testing the prediction model; recent Kp on Live outlook (preliminary values)",
     kind: "observed",
     url: "https://kp.gfz.de/en/data",
   },
@@ -45,6 +45,22 @@ export const SOURCES: { name: string; match: string; measures: string; usedFor: 
     kind: "forecast",
     url: "https://services.swpc.noaa.gov/json/ovation_aurora_latest.json",
   },
+  {
+    name: "NOAA SWPC real-time solar wind",
+    match: "NOAA RTSW",
+    measures: "Solar-wind speed and Bz every minute, for the last 24 hours",
+    usedFor: "Live outlook: input to our prediction",
+    kind: "live",
+    url: "https://services.swpc.noaa.gov/json/rtsw/",
+  },
+  {
+    name: "NOAA SWPC Kp forecasts",
+    match: "NOAA forecasts",
+    measures: "Expected Kp for the next 3 days, and the highest Kp for each of the next 27 days",
+    usedFor: "Live outlook: NOAA's forecasts",
+    kind: "noaa",
+    url: "https://services.swpc.noaa.gov/text/27-day-outlook.txt",
+  },
 ];
 
 /** The link recorded in the backend's quality report, or the built-in one until it loads. */
@@ -69,6 +85,7 @@ const LIMITS = [
   "Solar-wind patterns are associations, not causes, forecasts or warnings.",
   "The aurora globe is NOAA's model forecast, not a photo or sighting. Seeing aurora also needs a dark, clear sky.",
   "The live Kp is an estimate; the past-year values are final. Comparing them is approximate.",
+  "Live outlook gives expectations, not certainties. Its monthly figures are counts of storm days, never dates.",
 ];
 
 const PRINCIPLES: { title: string; text: string }[] = [

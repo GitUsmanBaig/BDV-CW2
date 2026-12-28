@@ -1,7 +1,7 @@
 "use client";
 
 import useSWR from "swr";
-import type { AuroraResponse, BacktestResponse, DateRange, HistoryResponse, LiveResponse, ModelMetrics, ModelSplit, QualityReport } from "./types";
+import type { AuroraResponse, BacktestResponse, DateRange, HistoryResponse, LiveResponse, ModelMetrics, ModelSplit, OutlookResponse, QualityReport } from "./types";
 
 // Same-origin by default (proxied by next.config.ts rewrites). Set
 // NEXT_PUBLIC_API_BASE only if the browser should call the backend directly.
@@ -80,6 +80,16 @@ export function useBacktest(split: ModelSplit, enabled: boolean) {
   return useSWR<BacktestResponse, ApiError>(enabled ? `/api/model/backtest?split=${split}` : null, fetchJson, {
     revalidateOnFocus: false,
     revalidateIfStale: false,
+  });
+}
+
+/** A prediction covers three hours, so refreshing every 5 minutes is plenty. */
+export function useOutlook(enabled: boolean) {
+  return useSWR<OutlookResponse, ApiError>(enabled ? "/api/outlook" : null, fetchJson, {
+    refreshInterval: 300_000,
+    revalidateOnFocus: true,
+    dedupingInterval: 60_000,
+    keepPreviousData: true,
   });
 }
 

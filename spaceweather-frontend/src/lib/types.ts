@@ -249,6 +249,67 @@ export interface BacktestResponse {
   rows: BacktestRow[];
 }
 
+/** State shared by each part of the live outlook; `unavailable` parts carry no values. */
+export interface OutlookPart {
+  state: LiveState;
+  error: string | null;
+  retrieved_at_utc: string | null;
+}
+
+export interface OutlookPrediction extends OutlookPart {
+  target_start_utc?: string;
+  target_end_utc?: string;
+  predicted?: number;
+  alert?: boolean;
+  alert_level?: number;
+  /** What happened after the most similar past predictions; low and high hold 8 in 10 of them. */
+  similar?: { count: number; low: number; high: number; storms: number };
+  inputs?: {
+    period_start_utc: string;
+    kp: number | null;
+    wind_speed_kms: number | null;
+    bz_gsm_nt: number | null;
+    kp_27_days_earlier: number | null;
+    solar_wind_complete: boolean;
+  };
+}
+
+export interface OutlookMonth {
+  month: string; // YYYY-MM
+  expected: number;
+  low: number;
+  high: number;
+  years_with_a_storm: number;
+  history: { year: number; days: number }[];
+}
+
+export interface SkillLead {
+  label: string;
+  hours: number;
+  better_than_average_pct: number;
+  storm_periods: number;
+  storm_periods_flagged: number;
+}
+
+/** Our model on live data, NOAA's own forecasts and a monthly estimate. Nothing is stored. */
+export interface OutlookResponse {
+  generated_at_utc: string;
+  refresh_seconds: number;
+  storm_level: number;
+  prediction: OutlookPrediction;
+  recent: { time_utc: string; kp: number | null; recalculated: number | null }[];
+  noaa_3day: OutlookPart & { rows: { time_utc: string; kp: number }[] };
+  noaa_27day: OutlookPart & { issued_utc: string | null; days: { date: string; kp: number; a_index: number }[] };
+  monthly: {
+    first_month: string;
+    last_month: string;
+    check: { estimates: number; first_month: string; mean_error_days: number; mean_error_days_usual: number; inside_range: number };
+    months: OutlookMonth[];
+  };
+  skill: { trained_on: string; tested_on: string; alert_level: number; leads: SkillLead[] };
+  solar_wind: OutlookPart;
+}
+
 /** A parsed three-hour interval used throughout the UI. */
 export interface Interval {
   t: number; // start, epoch ms (UTC)

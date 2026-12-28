@@ -93,7 +93,7 @@ export default function Header() {
           "mx-auto flex h-14 max-w-[1352px] items-center justify-between gap-3 rounded-full border pl-4 pr-2 backdrop-blur-xl backdrop-saturate-150",
           "transition-[max-width,box-shadow,background-color,border-color] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
           compact
-            ? "border-white/[0.14] bg-[#0d1222]/85 shadow-[0_18px_48px_-18px_rgb(0_0_0/0.85)] lg:max-w-[920px] xl:max-w-[1040px]"
+            ? "border-white/[0.14] bg-[#0d1222]/85 shadow-[0_18px_48px_-18px_rgb(0_0_0/0.85)] xl:max-w-[1180px]"
             : "border-white/10 bg-surface/65 shadow-[0_10px_36px_-24px_rgb(138_180_255/0.45)]",
         )}
       >

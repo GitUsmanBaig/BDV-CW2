@@ -3,6 +3,7 @@
   python train_model.py --download   Refresh training/gfz_kp_1995_2025.csv.gz from GFZ
   python train_model.py              Compare models on the validation blocks only
   python train_model.py --final      Also run the final test and save the results for the API
+  python train_model.py --export     Rebuild only the live outlook's files from the saved model
 
 Timing: a row labelled 06:00 covers 06:00-09:00, so it is complete at 09:00 and is used to
 predict the row labelled 09:00. Every input comes from that latest row or an earlier one.
@@ -24,26 +25,19 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from main import DATA, ROOT, START, load_history, now_utc, quality_report
+from outlook import LONG_FEATURES, SOLAR, STAGE2, STEP, STORM, model_inputs
 
 TRAINING = ROOT / "training"
 LONG_KP = TRAINING / "gfz_kp_1995_2025.csv.gz"
-STEP = pd.Timedelta(hours=3)
 STUDY = pd.Timestamp(START)
 STAGE1_VALIDATION = pd.Timestamp("2022-11-01", tz="UTC")
 BLOCKS = [tuple(pd.Timestamp(x, tz="UTC") for x in pair) for pair in
           [("2026-03-01", "2026-05-01"), ("2026-05-01", "2026-07-01"), ("2026-07-01", "2026-09-01")]]
 TEST = (pd.Timestamp("2026-09-01", tz="UTC"), pd.Timestamp("2026-11-01", tz="UTC"))
-STORM = 5.0
 ALERT_LEVELS = [round(3.5 + 0.1 * i, 1) for i in range(16)]  # 3.5 to 5.0
 SEED = 0
 
 RECENT_KP = ["kp_now", "kp_lag1", "kp_lag2", "kp_lag3"]
-LONG_FEATURES = ["kp_now"] + [f"kp_lag{i}" for i in range(1, 8)] + [
-    "kp_mean_24h", "kp_max_24h", "kp_std_24h", "kp_mean_72h", "kp_27d", "kp_27d_mean", "kp_54d",
-    "hour_sin", "hour_cos", "season_sin", "season_cos"]
-SOLAR = ["wind", "bz", "drive", "drive_sqrt", "wind_change", "bz_change", "drive_lag1", "bz_lag1",
-         "wind_lag1", "wind_missing", "bz_missing"]
-STAGE2 = SOLAR + ["stage1", "kp_now", "kp_lag1"]
 
 # Simplest first: the selection rule prefers the earliest model that ties with the best.
 MODELS = {
@@ -92,26 +86,8 @@ def build_table(long_kp, history):
     """One row per prediction. Inputs use only rows up to the latest completed interval."""
     columns = ["time_utc", "kp", "wind_speed_kms", "bz_gsm_nt"]
     d = pd.concat([long_kp, history[columns]], ignore_index=True)
-    if not d.time_utc.diff().dropna().eq(STEP).all():
-        raise ValueError("The Kp series is not a continuous three-hour sequence.")
-    kp, wind, bz = d.kp, d.wind_speed_kms, d.bz_gsm_nt
-    x = pd.DataFrame({"target_time": d.time_utc + STEP, "target": kp.shift(-1), "kp_now": kp})
-    for i in range(1, 8):
-        x[f"kp_lag{i}"] = kp.shift(i)
-    x["kp_mean_24h"], x["kp_max_24h"] = kp.rolling(8).mean(), kp.rolling(8).max()
-    x["kp_std_24h"], x["kp_mean_72h"] = kp.rolling(8).std(), kp.rolling(24).mean()
-    # The Sun rotates about every 27 days (216 intervals), so activity tends to recur.
-    x["kp_27d"], x["kp_54d"] = kp.shift(215), kp.shift(431)
-    x["kp_27d_mean"] = kp.shift(214).rolling(3).mean()
-    hour = 2 * np.pi * x.target_time.dt.hour / 24
-    season = 4 * np.pi * x.target_time.dt.dayofyear / 365.25  # two activity peaks a year
-    x["hour_sin"], x["hour_cos"] = np.sin(hour), np.cos(hour)
-    x["season_sin"], x["season_cos"] = np.sin(season), np.cos(season)
-    drive = wind * (-bz).clip(lower=0) / 1000  # speed x southward Bz, in mV/m
-    x["wind"], x["bz"], x["drive"], x["drive_sqrt"] = wind, bz, drive, np.sqrt(drive)
-    x["wind_change"], x["bz_change"] = wind.diff(), bz.diff()
-    x["drive_lag1"], x["bz_lag1"], x["wind_lag1"] = drive.shift(1), bz.shift(1), wind.shift(1)
-    x["wind_missing"], x["bz_missing"] = wind.isna().astype(float), bz.isna().astype(float)
+    x = model_inputs(d)
+    x.insert(1, "target", d.kp.shift(-1))
     # Drops only the first 54 days of 1995 (no lags yet) and the last row (no target).
     return x[x[LONG_FEATURES].notna().all(axis=1) & x.target.notna()].reset_index(drop=True)
 
@@ -231,6 +207,81 @@ def choose_alert_level(validation, name):
     return max(reversed(ALERT_LEVELS), key=csi)  # ties go to the higher, more cautious level
 
 
+# ---------- live outlook ----------
+
+def export_live_model(fitted, backtest, level):
+    """Write the tested model as plain numbers, so the web server does not need scikit-learn."""
+    if fitted["selected_model"] != "two_stage_ridge":
+        raise ValueError("outlook.py can only run the two_stage_ridge model.")
+    trees_, impute, scale, linear = (fitted["stage1"], *(step for _, step in fitted["parts"][0].steps))
+    nodes = [p[0].nodes for p in trees_._predictors]
+    offset = np.cumsum([0] + [len(n) for n in nodes[:-1]])
+    joined = np.concatenate(nodes)
+    shift = np.repeat(offset, [len(n) for n in nodes])
+    np.savez_compressed(
+        DATA / "live_model.npz", selected_model=fitted["selected_model"], alert_level=level,
+        stage1_features=fitted["stage1_features"], stage2_features=fitted["stage2_features"],
+        roots=offset, baseline=float(trees_._baseline_prediction.item()), feature=joined["feature_idx"],
+        threshold=joined["num_threshold"], left=joined["left"] + shift, right=joined["right"] + shift,
+        value=joined["value"], is_leaf=joined["is_leaf"].astype(bool),
+        medians=impute.statistics_, means=scale.mean_, scales=scale.scale_, coef=linear.coef_, intercept=linear.intercept_,
+        past_predicted=backtest.predicted, past_actual=backtest.actual)
+
+
+def monthly_outlook(kp):
+    """Expected storm days in each calendar month: its usual count, scaled by how active the last year was."""
+    daily = kp.groupby(kp.index.floor("D")).max()
+    days = (daily >= STORM).groupby(daily.index.tz_localize(None).to_period("M")).sum().astype(float)
+
+    def estimate(past, month):
+        same = past[past.index.month == month]
+        factor = (1 + past.tail(12).mean() / past.mean()) / 2  # halfway between a usual year and the last one
+        return factor * same.mean(), *(factor * same.quantile([0.1, 0.9]))
+
+    # Check it on the past: each year is estimated only from the years before it.
+    test = []
+    for end in range(120, len(days) - 14, 6):
+        for i in range(end + 2, end + 14):  # 3 to 14 months ahead, as for a whole coming year
+            past, month = days.iloc[:end], days.index[i].month
+            expected, low, high = estimate(past, month)
+            test.append((days.iloc[i], expected, past[past.index.month == month].mean(), round(low) <= days.iloc[i] <= round(high)))
+    actual, expected, usual, inside = np.array(test, float).T
+    months = []
+    for month in range(1, 13):
+        expected_days, low, high = estimate(days, month)
+        same = days[days.index.month == month]
+        months.append({"expected": round(expected_days, 1), "low": round(low), "high": round(high),
+                       "years_with_a_storm": int((same > 0).sum()),
+                       "history": [{"year": p.year, "days": int(v)} for p, v in same.items()]})
+    return {"first_month": str(days.index[0]), "last_month": str(days.index[-1]), "months": months,
+            "check": {"estimates": len(test), "first_month": str(days.index[122]), "mean_error_days": float(np.abs(actual - expected).mean()),
+                      "mean_error_days_usual": float(np.abs(actual - usual).mean()), "inside_range": float(inside.mean())}}
+
+
+def skill_by_lead(long_kp, level):
+    """How much better than guessing the average Kp is, by how far ahead. Kp history only."""
+    split, rows = pd.Timestamp("2019-01-01", tz="UTC"), []
+    d = long_kp.assign(wind_speed_kms=np.nan, bz_gsm_nt=np.nan)
+    for label, lead in [("3 hours", 1), ("12 hours", 4), ("1 day", 8), ("3 days", 24), ("1 week", 56),
+                        ("27 days", 216), ("2 months", 480), ("6 months", 1440)]:
+        x = model_inputs(d, lead).assign(target=d.kp.shift(-lead)).dropna(subset=[*LONG_FEATURES, "target"])
+        train, test = x[x.target_time < split], x[x.target_time - lead * STEP >= split]
+        p = stage1_candidates()["gradient_boosting"].fit(train[LONG_FEATURES], train.target).predict(test[LONG_FEATURES])
+        average = rmse(test.target, np.full(len(test), train.target.mean()))
+        storm = test.target >= STORM
+        rows.append({"label": label, "hours": 3 * lead, "better_than_average_pct": 100 * (1 - rmse(test.target, p) / average),
+                     "storm_periods": int(storm.sum()), "storm_periods_flagged": int((p[storm] >= level).sum())})
+    return {"trained_on": "1995-2018", "tested_on": "2019-2025", "alert_level": level, "leads": rows}
+
+
+def export_live(fitted, backtest, level):
+    export_live_model(fitted, backtest, level)
+    long_kp = load_long_kp()
+    kp = pd.concat([long_kp, load_history()[["time_utc", "kp"]]]).set_index("time_utc").kp
+    report = {"monthly": monthly_outlook(kp), "skill": skill_by_lead(long_kp, level)}
+    (DATA / "outlook_reference.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
+
+
 # ---------- run ----------
 
 def period(frame):
@@ -307,6 +358,7 @@ def save(report, backtest, fitted):
     (DATA / "model_backtest.csv").write_text(csv, encoding="utf-8", newline="")
     (DATA / "model_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     joblib.dump(fitted, TRAINING / "selected_model.joblib")
+    export_live(fitted, backtest, report["alert_level"])
 
 
 def show(report):
@@ -330,9 +382,14 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--download", action="store_true", help="refresh the long Kp history from GFZ")
     parser.add_argument("--final", action="store_true", help="run the final test and save results for the API")
+    parser.add_argument("--export", action="store_true", help="rebuild the live outlook's files from the saved model")
     args = parser.parse_args()
     if args.download:
         print("Saved", download_long_kp(), "GFZ intervals")
+    elif args.export:
+        saved = json.loads((DATA / "model_metrics.json").read_text(encoding="utf-8"))
+        export_live(joblib.load(TRAINING / "selected_model.joblib"), pd.read_csv(DATA / "model_backtest.csv"), saved["alert_level"])
+        print("Saved data/live_model.npz and data/outlook_reference.json")
     else:
         result = run(final=args.final)
         if args.final:
