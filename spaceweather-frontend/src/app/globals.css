@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+/* Dashboard theme: flat dark surfaces, one accent, colour reserved for data.
+   Text inks against the panel surface (#111729): ink 15:1, ink-2 8:1, ink-3 5:1. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0e1a;
+  --surface: #111729;
+  --surface-2: #182038;
+  --line: #222b45;
+  --line-strong: #323e63;
+  --ink: #e8ecf6;
+  --ink-2: #a3aec7;
+  --ink-3: #7d88a3;
+  --grid: rgba(255, 255, 255, 0.07);
+  --axis: rgba(255, 255, 255, 0.22);
+  --accent: #8ab4ff;
+
+  /* Kp scale (semantic heat, 7 bands) - validated: adjacent CVD dE >= 10.1, normal dE >= 16. */
+  --kp-quiet: #00a99c;
+  --kp-unsettled: #37b600;
+  --kp-active: #e7e800;
+  --kp-g1: #fea92f;
+  --kp-g2: #fa5d36;
+  --kp-g3: #c9002e;
+  --kp-g4: #c740c0;
+
+  /* Series & status (dark steps of the reference palette). */
+  --wind: #338ced;
+  --bz-north: #338ced;
+  --bz-south: #eb6263;
+  --status-good: #0aac23;
+  --status-warn: #fbb315;
+  --status-crit: #dc3c3d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-good: var(--status-good);
+  --color-warn: var(--status-warn);
+  --color-crit: var(--status-crit);
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+}
+
+html {
+  background: var(--bg);
+  scroll-padding-top: 8rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+::selection {
+  background: rgba(138, 180, 255, 0.35);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring for every interactive element */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Native form controls in the dark theme */
+input[type="date"],
+select {
+  color-scheme: dark;
+}
+input[type="range"] {
+  accent-color: var(--accent);
+}
+
+/* Thin scrollbars for lists and table views */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+@keyframes live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.live-dot {
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+}

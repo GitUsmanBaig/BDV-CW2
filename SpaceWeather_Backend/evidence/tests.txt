@@ -1,0 +1,18 @@
+test_cors_quality_and_health (test_backend.BackendTests.test_cors_quality_and_health) ... ok
+test_filter_and_export (test_backend.BackendTests.test_filter_and_export) ... ok
+test_invalid_dates (test_backend.BackendTests.test_invalid_dates) ... ok
+test_live_duplicates_and_conflicts (test_backend.BackendTests.test_live_duplicates_and_conflicts) ... ok
+test_live_fractional_and_invalid (test_backend.BackendTests.test_live_fractional_and_invalid) ... ok
+test_noaa_outage (test_backend.BackendTests.test_noaa_outage) ... ok
+test_noaa_outage_with_cache (test_backend.BackendTests.test_noaa_outage_with_cache) ... ok
+test_real_snapshot (test_backend.BackendTests.test_real_snapshot) ... ok
+test_reject_dst_shift (test_backend.BackendTests.test_reject_dst_shift) ... ok
+test_reject_duplicate_timestamp (test_backend.BackendTests.test_reject_duplicate_timestamp) ... ok
+test_reject_partial_mean (test_backend.BackendTests.test_reject_partial_mean) ... ok
+test_stale_and_newest_missing (test_backend.BackendTests.test_stale_and_newest_missing) ... ok
+test_utc_day_boundary (test_backend.BackendTests.test_utc_day_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.405s
+
+OK

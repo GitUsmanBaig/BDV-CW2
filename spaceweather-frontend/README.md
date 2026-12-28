@@ -1,0 +1,71 @@
+# Space weather dashboard: Next.js frontend
+
+The interactive dashboard for CW2. It reads everything from the FastAPI backend in `../SpaceWeather_Backend`. It keeps the verified historical study (GFZ Kp + NASA OMNI, 1 Nov 2025 – 31 Oct 2026) separate from NOAA's live estimated Kp and live aurora forecast.
+
+## Run locally (Windows)
+
+Start the backend first, in its own terminal:
+
+```powershell
+cd ..\SpaceWeather_Backend
+.venv\Scripts\python -m uvicorn main:app --reload --port 8000
+```
+
+Then the frontend:
+
+```powershell
+cd ..\spaceweather-frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Requests to `/api/*` are proxied to `http://127.0.0.1:8000` (see `next.config.ts`), so the browser never needs CORS.
+
+Checks: `npx tsc --noEmit` (types), `npm run lint`, `npm run build`.
+
+## Layout
+
+Three tabs, each a dashboard grid: headline numbers on top, charts below, exact values in tooltips and data tables. The tab is in the URL (`#live`, `#past-year`, `#methods`), so links and the back button work.
+
+| Tab | Endpoints | What it shows |
+| --- | --- | --- |
+| Live now | `/api/live` (every 60 s), `/api/aurora` (every 2 min), `/api/history` | A plain-language intro to Kp. Four headline cards: Kp now, storm level, highest chance of aurora, and how today compares with the past year. A rotating globe showing **NOAA's OVATION aurora forecast**: brightness = chance of aurora, colour = current Kp level. The recent Kp line with a Kp scale bar showing where "now" sits. "What this means" for satellites, power grids and radio, paraphrased from the NOAA G-scale. Readings count as old after 600 s (backend `stale` / `cached_after_error`, client-side age, or backend unreachable). Missing data is shown as missing, never as calm. If the aurora map is unavailable, the globe falls back to an illustrative ring sized by Kp, labelled as an illustration. |
+| Past 12 months | `/api/history?start&end`, `/api/history/export` | One filter row (presets, months or custom UTC dates) that scopes every chart on the tab, plus Download CSV. Five headline cards. A calendar of daily highest Kp with a day-detail panel. Monthly storm share and the Kp distribution. **Storms**: a filterable list (strength, length, month, sort) with a replay of the selected storm (Kp, wind and Bz on one time axis) and an optional side-by-side comparison on shared scales. **Solar wind**: wind speed against Bz coloured by Kp, with brushing, a storm vs no-storm medians table and a linked Kp histogram. |
+| Data & methods | `/api/quality`, `/api/live`, `/api/aurora` | A sources table, the cleaning pipeline and backend validation rules, one quality-checks table covering the verified file, the live Kp feed and the aurora map, missing-measurement gaps, limits, and the visualisation principles used. |
+
+## Design decisions
+
+- **Overview first, details on demand.** Headline numbers, then charts, then tooltips and data tables. Chart titles say what the chart shows.
+- **One Kp colour scale everywhere**: 7 bands (Quiet 0–2, Unsettled 3, Active 4, G1, G2, G3, G4+), defined once in `src/lib/kp.ts`. Checked with a colour-vision validator: worst neighbouring-band ΔE 10.1 under protan/deutan simulation (target 8) and 16.0 for normal vision (floor 15). Colour is never the only channel: every coloured mark also has a number, label, tooltip and table view. Colour is reserved for data; the interface itself is neutral.
+- **No dual axes.** Kp, wind and Bz are small multiples on a shared time axis. Bars start at zero.
+- **Gaps stay gaps.** Lines break at missing means, and missing live data is shown as missing.
+- **Data type labelled on every panel**: observed, live estimate, model forecast or illustration.
+- **Aurora brightness rule** (`src/lib/aurora.ts`), shared by the globe shader and its legend: chances below 3% are not drawn (scattered model background), and 70% or more is fully bright.
+- **Accessible**: keyboard tabs (arrow keys), a data table behind every chart, text alternatives for charts, and `prefers-reduced-motion` support.
+- **Browser-only rendering** (`use(browser())`, because of WebGL, the live clock and polling). The globe's three.js code loads in its own chunk and pauses when hidden or off-screen.
+
+## Deploy on Vercel
+
+Deploy the backend and the frontend as two Vercel projects from the same repository:
+
+1. **Backend**: Root Directory `SpaceWeather_Backend`, FastAPI preset (see its README). Note its HTTPS URL.
+2. **Frontend**: Root Directory `spaceweather-frontend`, Next.js preset. Under Environment Variables, set `BACKEND_URL` to the backend URL from step 1 (no trailing slash), then deploy. The rewrite is read at build time, so redeploy after changing it.
+3. Because the frontend proxies `/api/*` server-side, the backend does not need `ALLOWED_ORIGINS` for it. If the backend project has Vercel Deployment Protection turned on, the proxy will be refused: allow public access to the backend or add a protection bypass.
+4. Check the deployed site: the Live indicator, the aurora globe, a period change, the CSV download, and `/api/health` through the frontend's domain.
+
+## Structure
+
+```
+src/app/            layout, page (Suspense shell), global theme
+src/components/     Dashboard (tabs), Header, state (tab, filters, selections), ui (panels, cards, controls, tables)
+  globe/            Globe (three.js: dotted Earth, atmosphere, OVATION aurora shell, fallback Kp ring), GlobeView
+  live/             LiveView, useLiveData (live Kp + aurora map status)
+  history/          PastYearView (filter bar, cards), YearCalendar, DayDetail, YearCharts
+  storms/           StormsPanel (list, replay, comparison)
+  explorer/         SolarWindExplorer
+  methods/          MethodsView
+  charts/           ReplayCharts, shared chart helpers
+src/lib/            api (SWR hooks), kp (scale + impacts), aurora, derive, format, live, hooks, types
+```
+
+Land outlines come from Natural Earth via the `world-atlas` package. The fallback aurora ring is a simplified illustration centred on the geomagnetic pole; its size follows Kp, but it is not a physical model.

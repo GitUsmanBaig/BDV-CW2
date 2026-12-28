@@ -1,0 +1,14 @@
+{
+  "rows_compared": 2920,
+  "matches_independent_reference": true,
+  "numeric_tolerance": 1e-08,
+  "columns": [
+    "interval_start_utc",
+    "kp",
+    "kp_status",
+    "wind_speed_kms",
+    "bz_gsm_nt",
+    "wind_hours",
+    "bz_hours"
+  ]
+}

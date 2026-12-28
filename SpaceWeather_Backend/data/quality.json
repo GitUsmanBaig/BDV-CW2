@@ -1,0 +1,39 @@
+{
+  "source_workbook": "Historical_Combined.xlsx",
+  "source_workbook_sha256": "ab666970d9940cb88449fc960c26a6b2b5e00bcfa16eede74d8b4aaf77b818b9",
+  "csv_sha256": "b89501f1fe72c581706e970a4f0512611ea9f1802e957a621ad35c420048bf4c",
+  "prepared_at_utc": "2026-12-28T00:27:30.694705+00:00",
+  "study_start_utc": "2025-11-01T00:00:00Z",
+  "study_end_exclusive_utc": "2026-11-01T00:00:00Z",
+  "rows": 2920,
+  "duplicate_timestamps": 0,
+  "off_grid_timestamps": 0,
+  "unmatched_nasa_intervals": 0,
+  "missing_kp": 0,
+  "missing_wind_means": 132,
+  "missing_bz_means": 125,
+  "status_counts": {
+    "def": 2920
+  },
+  "rules": [
+    "UTC interval starts throughout the year; no local-time conversion.",
+    "Every GFZ interval retained by a left outer join.",
+    "NASA means require three distinct hourly rows and three valid values.",
+    "Keep missing measurements null; do not interpolate.",
+    "Kp >= 5 is a storm-level interval, not an independent storm event."
+  ],
+  "sources": [
+    {
+      "name": "GFZ Kp",
+      "url": "https://kp.gfz.de/en/data"
+    },
+    {
+      "name": "NASA SPDF OMNI2",
+      "url": "https://omniweb.gsfc.nasa.gov/html/ow_data.html"
+    },
+    {
+      "name": "NOAA SWPC",
+      "url": "https://www.swpc.noaa.gov/products/planetary-k-index"
+    }
+  ]
+}

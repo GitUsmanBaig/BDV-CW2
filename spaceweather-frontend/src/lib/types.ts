@@ -1,0 +1,192 @@
+// Shapes returned by the FastAPI backend (main.py). Keep in step with the API.
+
+export interface HistoryRow {
+  time_utc: string;
+  kp: number;
+  kp_status: string;
+  wind_speed_kms: number | null;
+  bz_gsm_nt: number | null;
+  wind_valid_hours: number;
+  bz_valid_hours: number;
+  hours_in_bin: number;
+  unique_hours: number;
+  storm_level: boolean;
+}
+
+export interface StormRun {
+  start_utc: string;
+  end_exclusive_utc: string;
+  intervals: number;
+  observed_hours: number;
+  peak_kp: number;
+  boundary_note: string;
+}
+
+export interface MonthlyRate {
+  month: string; // YYYY-MM
+  intervals: number;
+  storm_intervals: number;
+  storm_pct: number;
+  peak_kp: number;
+}
+
+export interface HistogramBin {
+  bin: string;
+  count: number;
+}
+
+export interface Quartiles {
+  n: number;
+  median: number | null;
+  q1: number | null;
+  q3: number | null;
+}
+
+export interface ContextGroup {
+  group: string; // "Below 5" | "Kp >= 5"
+  intervals: number;
+  wind: Quartiles;
+  bz: Quartiles;
+}
+
+export interface HistorySummary {
+  intervals: number;
+  valid_kp: number;
+  peak_kp: number;
+  median_kp: number;
+  storm_intervals: number;
+  storm_pct: number;
+  observed_storm_hours: number;
+  run_count: number;
+  longest_run_hours: number;
+  wind_complete: number;
+  bz_complete: number;
+  both_complete: number;
+}
+
+export interface HistoryResponse {
+  selection: { start: string; end: string; timezone: string; end_date_inclusive: boolean };
+  summary: HistorySummary;
+  rows: HistoryRow[];
+  monthly: MonthlyRate[];
+  histogram: HistogramBin[];
+  runs: StormRun[];
+  context: ContextGroup[];
+}
+
+export type LiveState = "current" | "stale" | "cached_after_error" | "unavailable";
+
+export interface LiveRow {
+  time_utc: string;
+  kp_estimate: number | null;
+}
+
+export interface LiveResponse {
+  source: string;
+  checked_at_utc: string | null;
+  generated_at_utc: string;
+  refresh_seconds: number;
+  stale_after_seconds: number;
+  error: string | null;
+  cache_scope: string;
+  state: LiveState;
+  latest: { time_utc: string; kp_estimate: number } | null;
+  rows: LiveRow[];
+  retrieved_at_utc: string | null;
+  is_stale: boolean;
+  cleaning?: {
+    raw_rows: number;
+    exact_duplicates_removed: number;
+    invalid_or_future_timestamp_rows: number;
+    conflicting_timestamp_rows: number;
+    retained_rows: number;
+    invalid_or_missing_kp: number;
+    valid_estimates: number;
+  };
+  latest_record_utc?: string;
+  latest_record_missing?: boolean;
+  age_seconds?: number;
+  summary?: { count: number; minimum: number; maximum: number; mean: number };
+  histogram?: HistogramBin[];
+}
+
+export interface AuroraHemisphere {
+  max_percent: number;
+  /** Lowest absolute latitude where the chance reaches `reach_percent`; null if nowhere. */
+  equatorward_lat_at_reach_percent: number | null;
+}
+
+export interface AuroraGrid {
+  width: number; // 360 (longitude 0..359)
+  height: number; // 181 (latitude -90..90)
+  lon_start: number;
+  lat_start: number;
+  step_deg: number;
+  order: string;
+  units: string;
+  /** Row-major by latitude; percent chance of visible aurora, null where the cell was invalid. */
+  values: (number | null)[];
+}
+
+/** NOAA OVATION aurora map: a short-range model forecast, not an observation. */
+export interface AuroraResponse {
+  source: string;
+  model: string;
+  checked_at_utc: string | null;
+  generated_at_utc: string;
+  refresh_seconds: number;
+  stale_after_seconds: number;
+  error: string | null;
+  cache_scope: string;
+  state: LiveState;
+  observation_time_utc: string | null;
+  forecast_time_utc: string | null;
+  retrieved_at_utc: string | null;
+  is_stale: boolean;
+  grid: AuroraGrid | null;
+  summary: { max_percent: number; reach_percent: number; north: AuroraHemisphere; south: AuroraHemisphere } | null;
+  lead_minutes?: number;
+  age_seconds?: number;
+  cleaning?: {
+    raw_cells: number;
+    invalid_cells: number;
+    exact_duplicates_removed: number;
+    conflicting_cell_rows: number;
+    valid_cells: number;
+    missing_cells: number;
+  };
+}
+
+export interface QualityReport {
+  source_workbook: string;
+  source_workbook_sha256: string;
+  csv_sha256: string;
+  prepared_at_utc: string;
+  study_start_utc: string;
+  study_end_exclusive_utc: string;
+  rows: number;
+  duplicate_timestamps: number;
+  off_grid_timestamps: number;
+  unmatched_nasa_intervals: number;
+  missing_kp: number;
+  missing_wind_means: number;
+  missing_bz_means: number;
+  status_counts: Record<string, number>;
+  rules: string[];
+  sources: { name: string; url: string }[];
+}
+
+/** A parsed three-hour interval used throughout the UI. */
+export interface Interval {
+  t: number; // start, epoch ms (UTC)
+  kp: number;
+  wind: number | null;
+  bz: number | null;
+  storm: boolean;
+  day: string; // YYYY-MM-DD (UTC)
+}
+
+export interface DateRange {
+  start: string; // YYYY-MM-DD inclusive
+  end: string; // YYYY-MM-DD inclusive
+}
